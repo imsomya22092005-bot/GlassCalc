@@ -59,7 +59,14 @@ document.getElementById("solve-steps").addEventListener("click",()=>{
 // Interactive function plotter. The existing safe parser evaluates each sampled x value.
 const graphCanvas=document.getElementById("function-graph"),graphCtx=graphCanvas.getContext("2d");
 function drawFunction(){
-  const raw=document.getElementById("graph-expression").value.trim();
+  const input=document.getElementById("graph-expression").value.trim();
+  // Accept common classroom notation as well as calculator-style function calls.
+  const raw=input
+    .replace(/\\|([^|]+)\\|/g,"abs($1)")
+    .replace(/\\bmodulus\\s*\\(?\\s*x\\s*\\)?/gi,"abs(x)")
+    .replace(/\\bmod\\s*\\(?\\s*x\\s*\\)?/gi,"abs(x)")
+    .replace(/\\blog\\s*x\\b/gi,"log(x)")
+    .replace(/\\bln\\s*x\\b/gi,"ln(x)");
   const range=Number(document.getElementById("graph-range").value);
   const w=graphCanvas.width,h=graphCanvas.height,cx=w/2,cy=h/2,scaleX=w/(range*2),scaleY=h/(range*2);
   graphCtx.clearRect(0,0,w,h);graphCtx.fillStyle="rgba(255,255,255,.08)";graphCtx.fillRect(0,0,w,h);
