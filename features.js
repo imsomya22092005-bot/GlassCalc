@@ -154,6 +154,10 @@ function drawFunction(){
   }catch(error){document.getElementById("graph-status").textContent=error.message;}
 }
 document.getElementById("draw-graph").addEventListener("click",drawFunction);
+const graphInput=document.getElementById("graph-expression");
+const graphRange=document.getElementById("graph-range");
+graphInput?.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();drawFunction();}});
+graphRange?.addEventListener("change",drawFunction);
 drawFunction();
 
 // Unit conversion tables use SI-based factors.
