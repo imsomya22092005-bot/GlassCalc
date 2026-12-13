@@ -387,3 +387,67 @@ h1{font-size:clamp(27px,3vw,39px)}
 @media (prefers-reduced-motion: reduce) {
   .wheel-tool { animation: none; }
 }
+
+
+/* Larger, clearer calculator controls for comfortable reading */
+@media (min-width: 761px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.18fr) minmax(390px, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 62px);
+  }
+  .calculator {
+    transform: translateY(16px);
+    padding: 27px 27px 20px;
+  }
+  .display {
+    min-height: 112px;
+    margin: 18px 0 16px;
+    padding: 15px 18px 13px;
+  }
+  .expression { font-size: 17px; color: #514f70; }
+  .result { font-size: clamp(36px, 3.2vw, 46px); color: #24223d; }
+  .keypad { gap: 9px; }
+  .key {
+    height: 51px;
+    font-size: 18px;
+    color: #25233f;
+    border-color: rgba(111, 103, 163, .24);
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 4px 12px rgba(65, 58, 115, .09);
+  }
+  .key.function { font-size: 14px; color: #5146b5; }
+  .key.operator { font-size: 23px; color: #5146b5; background: rgba(190,183,255,.55); }
+  .key.utility { color: #a83e70; background: rgba(255,218,235,.82); }
+  .key.sign { color: #514f70; }
+  .memory-key { height: 32px; font-size: 11px; color: #514f70; }
+  .calculator-footer { font-size: 10px; }
+}
+@media (max-width: 760px) {
+  .calculator {
+    padding: 22px 18px 17px;
+  }
+  .display { min-height: 98px; }
+  .expression { font-size: 15px; color: #514f70; }
+  .result { font-size: clamp(32px, 8vw, 40px); color: #24223d; }
+  .keypad { gap: 7px; }
+  .key {
+    height: 47px;
+    font-size: 17px;
+    color: #25233f;
+    border-color: rgba(111, 103, 163, .24);
+    background: rgba(255,255,255,.82);
+  }
+  .key.function { font-size: 13px; color: #5146b5; }
+  .key.operator { font-size: 22px; color: #5146b5; background: rgba(190,183,255,.55); }
+  .key.utility { color: #a83e70; background: rgba(255,218,235,.82); }
+  .memory-key { height: 29px; font-size: 10px; }
+}
+body.dark-theme .expression { color: #d2cfee; }
+body.dark-theme .result { color: #fff; }
+body.dark-theme .key { color: #f4f1ff; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.13); }
+body.dark-theme .key.function,
+body.dark-theme .key.operator { color: #c9c3ff; }
+body.dark-theme .key.operator { background: rgba(160,151,255,.24); }
+body.dark-theme .key.utility { color: #ffb4d2; background: rgba(214,110,155,.23); }
+body.dark-theme .key.sign { color: #e4e0fa; }
