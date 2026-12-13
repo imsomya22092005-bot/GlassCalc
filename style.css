@@ -590,3 +590,25 @@ body.dark-theme .key.sign { color: #e4e0fa; }
     margin-bottom: 12px;
   }
 }
+
+
+/* Tiny in-place hint: reuse the wheel caption line, so nothing overlaps or shifts */
+.wheel-caption {
+  min-height: 1.6em;
+  transition: color .2s ease, opacity .2s ease;
+}
+.wheel-caption.wheel-caption-hint {
+  color: var(--accent-deep, #7770d8);
+  font-size: clamp(9px, .72vw, 11px);
+  font-weight: 700;
+  letter-spacing: .35px;
+  text-transform: none;
+  animation: wheel-hint-pop .28s cubic-bezier(.2,.8,.2,1) both;
+}
+.dark-theme .wheel-caption.wheel-caption-hint {
+  color: #d1caff;
+}
+@keyframes wheel-hint-pop {
+  from { opacity: 0; transform: translateY(5px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
