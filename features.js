@@ -1,10 +1,16 @@
 // GlassCalc feature modules: solver, graph, converter, voice and programmer tools.
-document.querySelectorAll(".feature-tab").forEach(tab=>{
-  tab.addEventListener("click",()=>{
-    document.querySelectorAll(".feature-tab").forEach(item=>item.classList.toggle("active",item===tab));
-    document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tab.dataset.panel));
-  });
-});
+// Function wheel opens each tool in a focused overlay workspace.
+const wheel=document.querySelector(".function-wheel"),wheelCore=document.querySelector(".wheel-core");
+wheelCore.addEventListener("click",()=>{const open=wheel.classList.toggle("open");wheelCore.setAttribute("aria-expanded",String(open));wheelCore.setAttribute("aria-label",open?"Close function wheel":"Open function wheel");});
+function closeToolPanels(){document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");}
+document.querySelectorAll(".wheel-tool").forEach(tool=>tool.addEventListener("click",()=>{
+ document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tool.dataset.wheelPanel));
+ wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
+}));
+document.querySelectorAll(".feature-panel").forEach(panel=>{const heading=panel.querySelector(".feature-heading");if(heading){const close=document.createElement("button");close.className="panel-close";close.type="button";close.textContent="×";close.setAttribute("aria-label","Close tool");close.addEventListener("click",closeToolPanels);heading.append(close);}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeToolPanels();});
+document.getElementById("open-history-focus").addEventListener("click",()=>{closeToolPanels();document.querySelector(".history").scrollIntoView({behavior:"smooth",block:"center"});});
+document.querySelectorAll(".feature-tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tab.dataset.panel));}));
 
 // Step-by-step arithmetic explainer. Applies operator precedence for basic arithmetic.
 function buildSteps(source){
