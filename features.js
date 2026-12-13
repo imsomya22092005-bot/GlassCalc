@@ -257,7 +257,7 @@ renderHistory=function(){
     const actions=document.createElement("div");actions.className="history-actions";
     const makeButton=(label,title,handler)=>{const button=document.createElement("button");button.className="history-use";button.type="button";button.textContent=label;button.title=title;button.addEventListener("click",handler);return button;};
     actions.append(makeButton(item.favorite?"★":"☆","Favourite",()=>{item.favorite=!item.favorite;saveHistory();renderHistory();}));
-    actions.append(makeButton("RENAME","Rename",()=>{const name=prompt("Name this calculation:",item.name||item.source);if(name!==null){item.name=name.trim();saveHistory();renderHistory();}}));
+    actions.append(makeButton("RENAME","Rename",()=>{askGlassText(item.name||item.source).then(name=>{if(name!==null){if(!name){showGlassToast("Give it a name before saving.","error");return;}item.name=name;saveHistory();renderHistory();showGlassToast("Calculation renamed beautifully!","success");}})}));
     actions.append(makeButton("USE ↗","Reuse result",()=>{expression=item.answer;justCalculated=false;updateDisplay();}));
     resultRow.append(answer,actions);row.append(source,resultRow);historyList.append(row);
   });
@@ -268,5 +268,5 @@ document.getElementById("export-history").addEventListener("click",()=>{
   const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
   const csv=["Name,Expression,Result,Favourite",...history.map(item=>[item.name||"",item.source,item.answer,item.favorite?"Yes":"No"].map(quote).join(","))].join("\n");
   const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob);
-  const link=document.createElement("a");link.href=url;link.download="glasscalc-history.csv";link.click();URL.revokeObjectURL(url);
+  const link=document.createElement("a");link.href=url;link.download="glasscalc-history.csv";link.click();URL.revokeObjectURL(url);showGlassToast(history.length?"Your history CSV is ready!":"Exported an empty history file.","success");
 });
