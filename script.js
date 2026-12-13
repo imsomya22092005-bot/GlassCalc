@@ -9,7 +9,7 @@ let history=[];
 let memory=0;
 let lastAnswer=0;
 let isDegrees=true;
-try{history=JSON.parse(localStorage.getItem('glasscalc-history')||'[]');if(!Array.isArray(history))history=[];}catch{history=[];}
+try{history=JSON.parse(localStorage.getItem('glasscalc-history')||'[]');if(!Array.isArray(history))history=[];lastAnswer=history.length?Number(history[0].answer)||0:0;}catch{history=[];}
 
 function formatNumber(value){
   if(!Number.isFinite(value)) throw new Error("Invalid result");
