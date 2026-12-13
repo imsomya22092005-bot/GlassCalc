@@ -544,3 +544,35 @@ body.dark-theme .key.sign { color: #e4e0fa; }
 .wheel-tool {
   transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius, 200px))) rotate(calc(-1 * var(--angle)));
 }
+
+
+/* Place GlassCalc notices where the user is looking — bottom-centre, not top-right */
+.glass-toast-stack {
+  top: auto;
+  right: auto;
+  bottom: 24px;
+  left: 50%;
+  width: min(460px, calc(100vw - 36px));
+  transform: translateX(-50%);
+  justify-items: center;
+}
+.glass-toast-stack .glass-toast {
+  width: 100%;
+  justify-content: center;
+  padding: 15px 18px;
+  border-radius: 18px;
+  box-shadow: 0 16px 44px rgba(74, 65, 139, .24), inset 0 1px 0 rgba(255,255,255,.92);
+  font-size: 13px;
+}
+.glass-toast-stack .glass-toast-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  font-size: 17px;
+}
+@media (max-width: 760px) {
+  .glass-toast-stack {
+    bottom: 82px;
+    width: min(420px, calc(100vw - 28px));
+  }
+}
