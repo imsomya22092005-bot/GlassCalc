@@ -2,13 +2,26 @@
 // Function wheel opens each tool in a focused overlay workspace.
 const wheel=document.querySelector(".function-wheel"),wheelCore=document.querySelector(".wheel-core");
 wheelCore.addEventListener("click",()=>{const open=wheel.classList.toggle("open");wheelCore.setAttribute("aria-expanded",String(open));wheelCore.setAttribute("aria-label",open?"Close function wheel":"Open function wheel");});
+const wheelCaption=document.querySelector(".wheel-caption");
+const defaultWheelCaption=wheelCaption?.innerHTML||"PICK A TOOL TO OPEN ITS WORKSPACE <span>✧</span>";
+let wheelHintTimer;
+function showWheelHint(label){
+ if(!wheelCaption)return;
+ clearTimeout(wheelHintTimer);
+ wheelCaption.textContent="✧ "+label+" is ready below — scroll down ↓";
+ wheelCaption.classList.add("wheel-caption-hint");
+ wheelHintTimer=setTimeout(()=>{
+  wheelCaption.innerHTML=defaultWheelCaption;
+  wheelCaption.classList.remove("wheel-caption-hint");
+ },3200);
+}
 function closeToolPanels(){document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");}
 function revealHistory(){
  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));
  const drawer=document.getElementById("history-drawer");
  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
  wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
- showGlassToast("Smart History is open below — scroll down to explore ↓","info");
+ showWheelHint("Smart History");
 }
 function hideHistory(){
  const drawer=document.getElementById("history-drawer");
@@ -21,7 +34,7 @@ document.querySelectorAll(".wheel-tool").forEach(tool=>tool.addEventListener("cl
  wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
  const panel=document.getElementById(tool.dataset.wheelPanel);
  const heading=panel?.querySelector(".feature-heading h2")?.textContent?.trim()||"Your tool";
- showGlassToast(heading+" is ready below — scroll down to explore ↓","info");
+ showWheelHint(heading);
 }));
 document.getElementById("history-drawer-close").addEventListener("click",hideHistory);
 document.querySelectorAll(".feature-panel").forEach(panel=>{const heading=panel.querySelector(".feature-heading");if(heading){const close=document.createElement("button");close.className="panel-close";close.type="button";close.textContent="×";close.setAttribute("aria-label","Close tool");close.addEventListener("click",closeToolPanels);heading.append(close);}});
