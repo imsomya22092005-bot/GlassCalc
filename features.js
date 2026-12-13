@@ -270,3 +270,24 @@ document.getElementById("export-history").addEventListener("click",()=>{
   const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob);
   const link=document.createElement("a");link.href=url;link.download="glasscalc-history.csv";link.click();URL.revokeObjectURL(url);showGlassToast(history.length?"Your history CSV is ready!":"Exported an empty history file.","success");
 });
+
+
+// Expandable left navigation rail for the single-page calculator workspace.
+const toolRail=document.getElementById("tool-rail");
+document.getElementById("rail-toggle").addEventListener("click",()=>{
+ const expanded=toolRail.classList.toggle("expanded");
+ document.getElementById("rail-toggle").setAttribute("aria-expanded",String(expanded));
+ document.getElementById("rail-toggle").setAttribute("aria-label",expanded?"Collapse tools":"Expand tools");
+});
+function setRailActive(button){document.querySelectorAll(".rail-item").forEach(item=>item.classList.toggle("active",item===button));}
+document.querySelectorAll("[data-rail-action]").forEach(button=>button.addEventListener("click",()=>{
+ setRailActive(button);
+ if(button.dataset.railAction==="calculator"){closeToolPanels();document.querySelector(".calculator").scrollIntoView({behavior:"smooth",block:"center"});}
+ if(button.dataset.railAction==="history"){closeToolPanels();document.querySelector(".history").scrollIntoView({behavior:"smooth",block:"center"});}
+}));
+document.querySelectorAll("[data-rail-panel]").forEach(button=>button.addEventListener("click",()=>{
+ const id=button.dataset.railPanel;
+ document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===id));
+ setRailActive(button);
+ document.getElementById(id).scrollIntoView({behavior:"smooth",block:"nearest"});
+}));
