@@ -944,3 +944,29 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     letter-spacing: .5px;
   }
 }
+
+
+/* Touch devices: keep wheel targets stationary so a tap never chases a moving button. */
+@media (hover: none), (pointer: coarse) {
+  .wheel-tools-orbit {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  .wheel-tool span,
+  .wheel-tool small,
+  .wheel-tool-content {
+    animation: none !important;
+  }
+  .wheel-tools-orbit:has(.wheel-tool:hover),
+  .wheel-tools-orbit:has(.wheel-tool:focus-visible) {
+    animation: none !important;
+  }
+  .wheel-tool {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .wheel-tool:hover {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius, 200px))) rotate(calc(-1 * var(--angle)));
+  }
+}
