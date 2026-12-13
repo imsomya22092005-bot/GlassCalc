@@ -539,3 +539,8 @@ body.dark-theme .key.sign { color: #e4e0fa; }
   .wheel-tool span,
   .wheel-tool small { animation: none !important; }
 }
+
+/* Keep each circular button upright at its starting orbit position */
+.wheel-tool {
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius, 200px))) rotate(calc(-1 * var(--angle)));
+}
