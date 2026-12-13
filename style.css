@@ -576,3 +576,17 @@ body.dark-theme .key.sign { color: #e4e0fa; }
     width: min(420px, calc(100vw - 28px));
   }
 }
+
+
+/* Lift the toolkit title away from the rotating circles */
+.wheel-heading {
+  position: relative;
+  transform: translateY(-18px);
+  margin-bottom: 18px;
+}
+@media (max-width: 760px) {
+  .wheel-heading {
+    transform: translateY(-10px);
+    margin-bottom: 12px;
+  }
+}
