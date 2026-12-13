@@ -6,7 +6,10 @@ const historyCount=document.getElementById("history-count");
 let expression="";
 let justCalculated=false;
 let history=[];
-const isDegrees=true;
+let memory=0;
+let lastAnswer=0;
+let isDegrees=true;
+try{history=JSON.parse(localStorage.getItem('glasscalc-history')||'[]');if(!Array.isArray(history))history=[];}catch{history=[];}
 
 function formatNumber(value){
   if(!Number.isFinite(value)) throw new Error("Invalid result");
@@ -36,7 +39,7 @@ function evaluateExpression(input){
     if(t.type==="number"){pos++;return t.value;}
     if(t.type==="("){pos++;const v=additive();take(")");return v;}
     if(t.type==="word"){
-      pos++;if(t.value==="pi")return Math.PI;if(t.value==="e")return Math.E;
+      pos++;if(t.value==="pi")return Math.PI;if(t.value==="e")return Math.E;if(t.value==="ans")return lastAnswer;
       if(!["sin","cos","tan","sqrt","log","ln","abs"].includes(t.value))throw new Error("Unknown function");
       take("(");const a=additive();take(")");
       const angle=isDegrees?a*Math.PI/180:a;
@@ -105,7 +108,7 @@ function calculate(){
   if(!expression.trim())return;
   try{
     const source=expression;const answer=formatNumber(evaluateExpression(source));
-    history.unshift({source:source,answer:answer});history=history.slice(0,12);renderHistory();
+    history.unshift({source:source,answer:answer});history=history.slice(0,30);try{localStorage.setItem("glasscalc-history",JSON.stringify(history));}catch{}lastAnswer=Number(answer);renderHistory();
     expression=answer;justCalculated=true;expressionDisplay.textContent="RESULT";resultDisplay.textContent=answer;
     document.getElementById("display-status").textContent="● COMPLETE";
   }catch(error){
@@ -122,7 +125,7 @@ keypad.addEventListener("click",(event)=>{
   if(action==="calculate")calculate();
   if(action==="sign"&&expression){expression=expression.startsWith("-")?expression.slice(1):"-"+expression;justCalculated=false;updateDisplay();}
 });
-document.getElementById("clear-history").addEventListener("click",()=>{history=[];renderHistory();});
+document.getElementById("clear-history").addEventListener("click",()=>{history=[];try{localStorage.removeItem("glasscalc-history");}catch{}renderHistory();});
 document.getElementById("theme-toggle").addEventListener("click",()=>{
   document.body.classList.toggle("dark-theme");
   const dark=document.body.classList.contains("dark-theme");
@@ -140,3 +143,6 @@ document.addEventListener("keydown",(event)=>{
   else if(key==="Escape")clearAll();
 });
 renderHistory();updateDisplay();
+document.getElementById("angle-toggle").addEventListener("click",()=>{isDegrees=!isDegrees;const mode=isDegrees?"DEG":"RAD";document.getElementById("angle-toggle").textContent=mode;document.getElementById("angle-toggle").setAttribute("aria-label","Angle mode: "+mode+". Click to switch.");updateDisplay();});
+document.querySelectorAll("[data-memory]").forEach(button=>{button.addEventListener("click",()=>{const action=button.dataset.memory;if(action==="clear")memory=0;if(action==="recall"){insertValue(String(memory));return;}if(action==="add"||action==="subtract"){try{const value=expression?evaluateExpression(expression):Number(resultDisplay.textContent)||0;memory+=action==="add"?value:-value;}catch{document.getElementById("display-status").textContent="● CHECK INPUT";return;}}button.classList.add("memory-active");setTimeout(()=>button.classList.remove("memory-active"),450);});});
+document.getElementById("copy-result").addEventListener("click",async()=>{let value=resultDisplay.textContent.trim();try{if(expression&&!justCalculated)value=formatNumber(evaluateExpression(expression));await navigator.clipboard.writeText(value);const button=document.getElementById("copy-result");button.textContent="COPIED";setTimeout(()=>button.textContent="COPY",1000);}catch{document.getElementById("display-status").textContent="● COPY UNAVAILABLE";}});
