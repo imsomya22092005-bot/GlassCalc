@@ -881,3 +881,66 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .memory-row { gap: 2px; }
   .memory-key { font-size: 7px; }
 }
+
+
+/* Fine-tune the compact desktop/tablet band (e.g. 817 × 833). */
+@media (min-width: 761px) and (max-width: 900px) {
+  .page-shell {
+    width: calc(100% - 88px);
+    max-width: 1050px;
+    margin: 0 16px 0 72px;
+  }
+  .workspace {
+    width: 100%;
+    grid-template-columns: minmax(310px, 1.04fr) minmax(290px, .96fr);
+    gap: 14px;
+    align-items: center;
+  }
+  .calculator {
+    padding: 16px 14px 13px;
+    transform: none;
+  }
+  .calculator-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .mode-pill {
+    font-size: 7px;
+    padding: 6px 7px;
+  }
+  .keypad { gap: 6px; }
+  .key { height: 43px; }
+  .function-wheel {
+    grid-column: auto;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 10px 5px;
+  }
+  .wheel-heading {
+    text-align: center;
+    transform: none;
+    margin: 0 0 8px;
+  }
+  .wheel-heading h2 { font-size: 20px; }
+  .wheel-stage {
+    width: 100%;
+    max-width: 310px;
+    height: 285px;
+  }
+  .wheel-orbit-outer { width: 220px; height: 220px; }
+  .wheel-orbit-inner { width: 145px; height: 145px; }
+  .wheel-tool {
+    --wheel-radius: 108px;
+    width: 58px;
+    height: 58px;
+  }
+  .wheel-core { width: 86px; height: 86px; }
+  .wheel-caption {
+    max-width: 100%;
+    margin: 8px auto 0;
+    padding: 7px 10px;
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+}
