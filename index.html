@@ -25,14 +25,20 @@
 <aside class="history glass-panel"><div class="history-heading"><div><p class="panel-kicker">YOUR RECENT WORK</p><h2>History<span class="history-count" id="history-count">0</span></h2></div><button class="text-button" id="clear-history" type="button">Clear all</button></div><div class="history-tools"><input id="history-search" type="search" placeholder="Search calculations..." aria-label="Search history"><button id="export-history" class="text-button" type="button">Export CSV</button></div><div class="history-list" id="history-list"><div class="empty-history"><span class="empty-icon">↗</span><p>Your calculations will<br>show up here.</p><small>A little history goes a long way.</small></div></div><div class="history-note"><span class="note-icon">✦</span><p>Tip: Use your keyboard to calculate faster. Press <kbd>Enter</kbd> to see the result.</p></div></aside></section>
 
 <section class="function-wheel" aria-label="GlassCalc function wheel">
-<div class="wheel-orbit" aria-hidden="true"></div>
-<button class="wheel-tool" data-wheel-panel="solver-panel" style="--angle:-90deg" aria-label="Step Solver"><span>∑</span><small>SOLVE</small></button>
-<button class="wheel-tool" data-wheel-panel="graph-panel" style="--angle:-30deg" aria-label="Graph Plotter"><span>⌁</span><small>GRAPH</small></button>
-<button class="wheel-tool" data-wheel-panel="converter-panel" style="--angle:30deg" aria-label="Unit Converter"><span>⇄</span><small>CONVERT</small></button>
-<button class="wheel-tool" data-wheel-panel="voice-panel" style="--angle:90deg" aria-label="Voice Calculation"><span>♫</span><small>VOICE</small></button>
-<button class="wheel-tool" data-wheel-panel="history-panel" style="--angle:150deg" aria-label="Smart History"><span>↶</span><small>HISTORY</small></button>
-<button class="wheel-tool" data-wheel-panel="programmer-panel" style="--angle:210deg" aria-label="Programmer Mode"><span>01</span><small>CODE</small></button>
-<button class="wheel-core" type="button" aria-expanded="false" aria-label="Open function wheel"><span class="core-symbol">g.</span><small>TOOLS</small></button>
+  <div class="wheel-heading"><p class="panel-kicker">GO BEYOND THE BASICS</p><h2>Explore your <span>toolkit</span></h2><p>Six clever tools. One place to explore.</p></div>
+  <div class="wheel-stage">
+    <div class="wheel-orbit wheel-orbit-outer" aria-hidden="true"></div>
+    <div class="wheel-orbit wheel-orbit-inner" aria-hidden="true"></div>
+    <span class="orbit-spark spark-one" aria-hidden="true">✦</span><span class="orbit-spark spark-two" aria-hidden="true">✧</span>
+    <button class="wheel-tool" data-wheel-panel="solver-panel" style="--angle:-90deg" aria-label="Step Solver"><span>∑</span><small>STEP SOLVER</small></button>
+    <button class="wheel-tool" data-wheel-panel="graph-panel" style="--angle:-30deg" aria-label="Graph Plotter"><span>⌁</span><small>GRAPH PLOTTER</small></button>
+    <button class="wheel-tool" data-wheel-panel="converter-panel" style="--angle:30deg" aria-label="Unit Converter"><span>⇄</span><small>CONVERTER</small></button>
+    <button class="wheel-tool" data-wheel-panel="voice-panel" style="--angle:90deg" aria-label="Voice Calculation"><span>♫</span><small>VOICE INPUT</small></button>
+    <button class="wheel-tool" data-wheel-panel="history-panel" style="--angle:150deg" aria-label="Smart History"><span>↶</span><small>SMART HISTORY</small></button>
+    <button class="wheel-tool" data-wheel-panel="programmer-panel" style="--angle:210deg" aria-label="Programmer Mode"><span>01</span><small>PROGRAMMER</small></button>
+    <button class="wheel-core" type="button" aria-expanded="false" aria-label="Explore calculator tools"><span class="core-symbol">GC</span><small>GLASSCALC</small><i>✦</i></button>
+  </div>
+  <p class="wheel-caption">PICK A TOOL TO OPEN ITS WORKSPACE <span>✧</span></p>
 </section>\n<nav class="feature-nav" aria-label="Calculator tools">
 <button class="feature-tab active" data-panel="solver-panel" type="button">Step Solver</button>
 <button class="feature-tab" data-panel="graph-panel" type="button">Graph Plotter</button>
