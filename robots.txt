@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calculator-pi-two-69.vercel.app/sitemap.xml
