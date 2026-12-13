@@ -131,20 +131,93 @@ category.addEventListener("change",fillUnits);
 ["unit-value"].forEach(id=>document.getElementById(id).addEventListener("input",updateConversion));
 from.addEventListener("change",updateConversion);to.addEventListener("change",updateConversion);fillUnits();
 
-// Speech recognition: convert common spoken operator words to a calculator expression.
+// Voice assistant: understands calculator actions as well as spoken arithmetic.
+function showVoiceTool(panelId){
+  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===panelId));
+  document.querySelector(".function-wheel")?.classList.remove("open");
+  document.querySelector(".wheel-core")?.setAttribute("aria-expanded","false");
+}
+function normaliseSpokenMath(text){
+  return text.toLowerCase()
+    .replace(/\bsquared\b|\bsquare\b/g,"^2")
+    .replace(/\bcubed\b|\bcube\b/g,"^3")
+    .replace(/\bsquare root of\s*/g,"sqrt ")
+    .replace(/\bsquare root\b/g,"sqrt")
+    .replace(/\bmultiplied by\b|\btimes\b|\bmultiply\b/g," * ")
+    .replace(/\bdivided by\b|\bdivide(?:d)?\b/g," / ")
+    .replace(/\bplus\b|\badded to\b/g," + ")
+    .replace(/\bminus\b|\bsubtract(?:ed)?\b/g," - ")
+    .replace(/\bmodulo\b|\bmod\b/g," % ")
+    .replace(/\bpoint\b/g,".")
+    .replace(/\b(to the power of|power of)\b/g," ^ ")
+    .replace(/\s+/g," ").trim();
+}
+function handleVoiceCommand(spoken,output){
+  const text=spoken.toLowerCase().replace(/[?!,]/g," ").replace(/\s+/g," ").trim();
+  const graphMatch=text.match(/(?:show|draw|plot|open)?\s*(?:me\s*)?(?:a\s*)?(?:graph|plot)\s*(?:of\s*)?(?:y\s*=\s*)?(.+)|(?:show|draw|plot)\s+(?:me\s+)?(.+?)\s+graph/);
+  if(graphMatch){
+    let fn=(graphMatch[1]||graphMatch[2]||"").trim().replace(/\bx\s*(?:squared|square)\b/g,"x^2").replace(/\bx\s*(?:cubed|cube)\b/g,"x^3").replace(/\bto the power of\s*(\d+)/g,"^$1");
+    fn=fn.replace(/\b(x)\s+plus\s+(\d+)/g,"$1+$2").replace(/\b(x)\s+minus\s+(\d+)/g,"$1-$2");
+    if(!fn)fn="x^2";
+    document.getElementById("graph-expression").value=fn;
+    showVoiceTool("graph-panel");document.getElementById("draw-graph").click();
+    output.textContent="Heard: “"+spoken+"” → Opening Graph Plotter for y = "+fn+".";
+    return;
+  }
+  if(/\b(convert|conversion)\b/.test(text)){
+    const m=text.match(/convert\s+(-?\d+(?:\.\d+)?)\s+(.+?)\s+to\s+(.+)/);
+    if(m){
+      const aliases={
+        length:{kilometres:"km",kilometers:"km",kilometre:"km",kilometer:"km",metres:"m",meters:"m",metre:"m",meter:"m",centimetres:"cm",centimeters:"cm",miles:"mi",mile:"mi",feet:"ft",foot:"ft",inches:"in",inch:"in",millimetres:"mm",millimeters:"mm",yards:"yd",yard:"yd"},
+        weight:{kilograms:"kg",kilogram:"kg",grams:"g",gram:"g",milligrams:"mg",pounds:"lb",pound:"lb",ounces:"oz",ounce:"oz"},
+        speed:{"kilometres per hour":"km/h","kilometers per hour":"km/h","km per hour":"km/h","miles per hour":"mph",mph:"mph","metres per second":"m/s","meters per second":"m/s"},
+        area:{ "square metres":"m²","square meters":"m²","square kilometres":"km²","square kilometers":"km²","square feet":"ft²",acres:"acre",hectares:"hectare"},
+        data:{bytes:"B",kilobytes:"KB",megabytes:"MB",gigabytes:"GB",terabytes:"TB"}
+      };
+      const fromName=m[2].trim(),toName=m[3].trim();
+      let categoryName="",fromUnit="",toUnit="";
+      for(const [kind,map] of Object.entries(aliases)){
+        const a=map[fromName]||fromName,b=map[toName]||toName;
+        const units=kind==="length"?unitSets.length:unitSets[kind];
+        if(units&&units[a]!==undefined&&units[b]!==undefined){categoryName=kind;fromUnit=a;toUnit=b;break;}
+      }
+      if(categoryName){
+        category.value=categoryName;fillUnits();from.value=fromUnit;to.value=toUnit;
+        document.getElementById("unit-value").value=m[1];updateConversion();
+        showVoiceTool("converter-panel");
+        output.textContent="Heard: “"+spoken+"” → Converted "+m[1]+" "+fromName+" to "+toName+".";
+        return;
+      }
+    }
+    output.textContent="I heard a conversion request, but couldn't identify those units. Try “convert 5 kilometres to miles”.";
+    return;
+  }
+  if(/\b(graph|plotter)\b/.test(text)&&/\b(open|show)\b/.test(text)){showVoiceTool("graph-panel");output.textContent="Opening Graph Plotter.";return;}
+  if(/\b(programmer|programming)\b/.test(text)){showVoiceTool("programmer-panel");output.textContent="Opening Programmer Mode.";return;}
+  if(/\b(history|past calculations)\b/.test(text)){showVoiceTool("history-panel");output.textContent="Opening Smart History.";return;}
+  if(/\b(converter|unit converter)\b/.test(text)){showVoiceTool("converter-panel");output.textContent="Opening Unit Converter.";return;}
+  if(/\b(step solver|solve step by step|show steps)\b/.test(text)){
+    const math=normaliseSpokenMath(text.replace(/.*?(?:solve|calculate)\s*/,"").replace(/\s*(?:step by step|show steps).*$/,""));
+    if(math&&/[0-9]/.test(math)){expression=math.replace(/[^0-9.+\-*/%^()\s]/g,"");updateDisplay();showVoiceTool("solver-panel");document.getElementById("solve-steps").click();output.textContent="Opening Step Solver for "+expression+".";return;}
+    showVoiceTool("solver-panel");output.textContent="Opening Step Solver. Say “solve 25 times 16 step by step”.";return;
+  }
+  if(/\b(voice|microphone)\b/.test(text)&&/\b(open|show)\b/.test(text)){showVoiceTool("voice-panel");output.textContent="Voice controls are open.";return;}
+  const parsed=normaliseSpokenMath(text.replace(/^(please\s+)?(calculate|what is|what's|work out)\s+/,"")).replace(/[^0-9.+\-*/%^()\s]/g," ").replace(/\s+/g," ").trim();
+  if(parsed&&/[0-9]/.test(parsed)){
+    expression=parsed;justCalculated=false;updateDisplay();document.querySelector(".calculator").scrollIntoView({behavior:"smooth",block:"center"});
+    document.querySelector('[data-action="calculate"]')?.click();
+    output.textContent="Heard: “"+spoken+"” → Calculating "+parsed+".";
+    return;
+  }
+  output.textContent="I heard: “"+spoken+"”. Try “show a graph of x squared”, “convert 5 kilometres to miles”, or “open programmer mode”.";
+}
 document.getElementById("voice-start").addEventListener("click",()=>{
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   const output=document.getElementById("voice-transcript");
   if(!Recognition){output.textContent="Voice recognition is not supported in this browser. Try a recent Chrome or Edge browser.";return;}
   const recognition=new Recognition();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
   output.textContent="Listening…";
-  recognition.onresult=event=>{
-    const spoken=event.results[0][0].transcript.toLowerCase();
-    let parsed=spoken.replace(/multiplied by|times|multiply(?:ied)?/g," * ").replace(/divided by|divide(?:d)?/g," / ").replace(/plus|added to/g," + ").replace(/minus|subtract(?:ed)?/g," - ").replace(/modulo|mod/g," % ").replace(/point/g,".");
-    parsed=parsed.replace(/[^0-9.+\-*/%()\s]/g," ").replace(/\s+/g," ").trim();
-    output.textContent="Heard: “"+spoken+"” → "+(parsed||"Could not recognise an expression");
-    if(parsed){expression=parsed;justCalculated=false;updateDisplay();document.querySelector(".calculator").scrollIntoView({behavior:"smooth",block:"center"});}
-  };
+  recognition.onresult=event=>handleVoiceCommand(event.results[0][0].transcript,output);
   recognition.onerror=event=>output.textContent="Voice input error: "+event.error+". Check microphone permission.";
   recognition.onend=()=>document.getElementById("voice-start").textContent="Start listening";
   recognition.start();document.getElementById("voice-start").textContent="Listening…";
