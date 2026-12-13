@@ -710,3 +710,50 @@ body.dark-theme .memory-key.memory-active {
   background: var(--accent-deep);
   border-color: transparent;
 }
+
+
+/* Signature GlassCalc wordmark — make the product name the hero */
+.brand {
+  gap: 13px;
+  font-family: "Space Grotesk", "Outfit", sans-serif;
+  letter-spacing: 0;
+}
+.brand-icon {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  object-fit: contain;
+  border-radius: 13px;
+  filter: drop-shadow(0 5px 12px rgba(119, 112, 216, .24));
+  transition: transform .25s ease, filter .25s ease;
+}
+.brand:hover .brand-icon {
+  transform: translateY(-2px) rotate(-5deg) scale(1.04);
+  filter: drop-shadow(0 8px 16px rgba(119, 112, 216, .34));
+}
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: "Space Grotesk", "Outfit", sans-serif;
+  font-size: clamp(23px, 2vw, 28px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+}
+.brand-name-main {
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
+.brand-name-accent {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+@media (max-width: 760px) {
+  .brand { gap: 9px; }
+  .brand-icon { width: 37px; height: 37px; flex-basis: 37px; border-radius: 11px; }
+  .brand-name { font-size: 22px; letter-spacing: .8px; }
+}
