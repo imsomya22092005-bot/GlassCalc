@@ -39,7 +39,16 @@ let history=[];
 let memory=0;
 let lastAnswer=0;
 let isDegrees=true;
-try{history=JSON.parse(localStorage.getItem('glasscalc-history')||'[]');if(!Array.isArray(history))history=[];lastAnswer=history.length?Number(history[0].answer)||0:0;}catch{history=[];}
+try {
+  const saved = JSON.parse(localStorage.getItem("glasscalc-history") || "[]");
+  history = Array.isArray(saved)
+    ? saved.filter(item => item && typeof item.source === "string" && Number.isFinite(Number(item.answer))).slice(0, 30)
+    : [];
+  lastAnswer = history.length ? Number(history[0].answer) : 0;
+} catch {
+  history = [];
+  lastAnswer = 0;
+}
 
 function formatNumber(value){
   if(!Number.isFinite(value)) throw new Error("Invalid result");
@@ -106,6 +115,7 @@ function evaluateExpression(input){
 }
 function pretty(value){return value.replaceAll("*","×").replaceAll("/","÷").replaceAll("-","−").replaceAll("pi","π");}
 function updateDisplay(){
+  if (!expressionDisplay || !resultDisplay) return;
   expressionDisplay.textContent=expression?pretty(expression):"0";
   if(!expression){resultDisplay.textContent="0";return;}
   try{resultDisplay.textContent=formatNumber(evaluateExpression(expression));}
@@ -115,9 +125,10 @@ function insertValue(value){
   if(justCalculated&&(/[0-9.(a-z]/i.test(value)))expression="";
   justCalculated=false;expression+=value;updateDisplay();
 }
-function clearAll(){expression="";justCalculated=false;updateDisplay();document.getElementById("display-status").textContent="● LIVE";}
+function clearAll(){expression="";justCalculated=false;updateDisplay();const status=document.getElementById("display-status");if(status)status.textContent="● LIVE";}
 function deleteLast(){if(justCalculated){clearAll();return;}expression=expression.slice(0,-1);updateDisplay();}
 function renderHistory(){
+  if (!historyList || !historyCount) return;
   historyCount.textContent=history.length;historyList.replaceChildren();
   if(!history.length){
     const empty=document.createElement("div");empty.className="empty-history";
@@ -140,14 +151,14 @@ function calculate(){
     const source=expression;const answer=formatNumber(evaluateExpression(source));
     history.unshift({source:source,answer:answer});history=history.slice(0,30);try{localStorage.setItem("glasscalc-history",JSON.stringify(history));}catch{}lastAnswer=Number(answer);renderHistory();
     expression=answer;justCalculated=true;expressionDisplay.textContent="RESULT";resultDisplay.textContent=answer;
-    document.getElementById("display-status").textContent="● COMPLETE";
+    const status=document.getElementById("display-status");if(status)status.textContent="● COMPLETE";
   }catch(error){
     resultDisplay.textContent=error.message==="Cannot divide by zero"?"Cannot divide by zero":"Check expression";
-    document.getElementById("display-status").textContent="● CHECK INPUT";
+    const status=document.getElementById("display-status");if(status)status.textContent="● CHECK INPUT";
     showGlassToast(error.message==="Cannot divide by zero"?"Oops! Division by zero isn’t allowed.":"That expression needs a little check.", "error");
   }
 }
-keypad.addEventListener("click",(event)=>{
+keypad?.addEventListener("click",(event)=>{
   const button=event.target.closest("button");if(!button)return;
   const action=button.dataset.action;const value=button.dataset.value;
   if(action==="insert")insertValue(value);
@@ -160,17 +171,23 @@ document.getElementById("clear-history").addEventListener("click",()=>{if(!histo
 document.getElementById("theme-toggle").addEventListener("click",()=>{
   document.body.classList.toggle("dark-theme");
   const dark=document.body.classList.contains("dark-theme");
-  document.getElementById("theme-toggle").setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
-  document.querySelector('meta[name="theme-color"]').content=dark?"#201b37":"#e9e8ff";
+  const toggle=document.getElementById("theme-toggle");
+  const themeMeta=document.querySelector('meta[name="theme-color"]');
+  if(toggle)toggle.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
+  if(themeMeta)themeMeta.content=dark?"#201b37":"#e9e8ff";
 });
 document.addEventListener("keydown",(event)=>{
   if(event.ctrlKey||event.metaKey||event.altKey)return;
+  const target = event.target;
+  const isTyping = target instanceof HTMLElement &&
+    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+  if (isTyping) return;
   const key=event.key;
   if(/^[0-9.]$/.test(key))insertValue(key);
   else if(["+","-","*","%","^","(",")"].includes(key))insertValue(key);
   else if(key==="/"){event.preventDefault();insertValue("/");}
   else if(key==="Enter"||key==="="){event.preventDefault();calculate();}
-  else if(key==="Backspace")deleteLast();
+  else if(key==="Backspace"){event.preventDefault();deleteLast();}
   else if(key==="Escape")clearAll();
 });
 renderHistory();updateDisplay();
