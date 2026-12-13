@@ -44,3 +44,8 @@ button{font:inherit}.ambient{position:fixed;z-index:-1;border-radius:50%;filter:
 .history-tools{display:flex;gap:8px;align-items:center;margin-top:15px}.history-tools input{flex:1;min-width:0}
 .history-tools .text-button{white-space:nowrap}
 @media(max-width:600px){.feature-panel{padding:19px 15px}.feature-tab{padding:9px 12px;font-size:10px}.base-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-heading h2{font-size:18px}}
+
+.history-actions{display:flex;align-items:center;gap:9px}
+.history-actions .history-use{padding:3px 0;font-size:9px}
+.history-actions .history-use:first-child{font-size:15px;color:#c58bb9}
+@media(max-width:390px){.history-actions{gap:6px}.history-actions .history-use{font-size:8px}}
