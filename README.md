@@ -8,7 +8,12 @@ A responsive calculator with a soft glassmorphism interface, scientific operatio
 - Scientific functions: sine, cosine, tangent, square root, powers, factorial, logarithms, absolute value, pi, and e
 - Degree-based trigonometry
 - Live expression preview
-- Calculation history with a quick reuse action
+- Calculation history (up to 30 entries), saved between visits with local storage
+- Quick reuse of previous calculations
+- DEG/RAD angle-mode switch
+- Memory functions: MC, MR, M+, and M−
+- Ans button to reuse the previous answer
+- One-click result copying
 - Light and dark themes
 - Keyboard support
 - Responsive layout for mobile, tablet, and desktop
@@ -36,6 +41,7 @@ A responsive calculator with a soft glassmorphism interface, scientific operatio
 | Enter or = | Calculate |
 | Backspace | Delete last character |
 | Escape | Clear expression |
+| Click DEG/RAD | Switch trigonometry angle mode |
 
 ## Project structure
 
