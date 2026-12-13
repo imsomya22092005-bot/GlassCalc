@@ -757,3 +757,113 @@ body.dark-theme .memory-key.memory-active {
   .brand-icon { width: 37px; height: 37px; flex-basis: 37px; border-radius: 11px; }
   .brand-name { font-size: 22px; letter-spacing: .8px; }
 }
+
+
+/* Final responsive and motion pass */
+html { scroll-behavior: smooth; scroll-padding-top: 22px; }
+body { min-width: 280px; }
+.page-shell { width: min(1680px, calc(100% - clamp(20px, 5vw, 80px))); }
+.workspace { min-width: 0; }
+.calculator, .function-wheel, .history-drawer, .feature-panel { min-width: 0; }
+.calculator-heading, .history-heading, .feature-heading { min-width: 0; flex-wrap: wrap; }
+.calculator-heading > div, .feature-heading > div { min-width: 0; }
+.expression, .result, .history-expression, .history-result, .converter-result strong { overflow-wrap: anywhere; }
+.key, .memory-key, .wheel-tool, .feature-tab, .feature-action, .icon-button, .text-button, .copy-button { touch-action: manipulation; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(119,113,217,.48);
+  outline-offset: 3px;
+}
+.feature-panel, .history-drawer { scroll-margin-block: 18px; }
+.wheel-stage { max-width: min(100%, 500px); }
+.wheel-tools-orbit { pointer-events: none; }
+.wheel-tool { pointer-events: auto; }
+.feature-panel.active { animation: panel-enter .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 1500px) {
+  .workspace { max-width: 1500px; margin-inline: auto; }
+  .calculator { padding: clamp(26px, 2vw, 36px); }
+}
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); }
+  .calculator { padding: clamp(15px, 2.4vw, 25px); }
+  .function-wheel { min-width: 0; }
+  .wheel-stage { height: clamp(260px, 38vw, 390px); }
+  .wheel-orbit-outer { width: min(78vw, 330px); height: min(78vw, 330px); }
+  .wheel-tool { --wheel-radius: clamp(112px, 15vw, 155px); }
+}
+@media (max-width: 760px) {
+  .page-shell { width: calc(100% - 28px); }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .calculator { width: 100%; padding: clamp(14px, 4vw, 22px); }
+  .function-wheel { width: 100%; }
+  .wheel-stage { width: 100%; height: clamp(270px, 78vw, 350px); }
+  .wheel-orbit-outer { width: min(78vw, 300px); height: min(78vw, 300px); }
+  .wheel-orbit-inner { width: min(52vw, 200px); height: min(52vw, 200px); }
+  .wheel-tool { --wheel-radius: clamp(108px, 31vw, 142px); width: clamp(56px, 17vw, 76px); height: clamp(56px, 17vw, 76px); }
+  .wheel-tool-content > span { font-size: clamp(19px, 6vw, 27px); }
+  .wheel-tool-content > small { font-size: clamp(6px, 1.6vw, 8px); }
+  .feature-nav { gap: 7px; }
+  .feature-tab { min-height: 42px; }
+  .feature-controls, .converter-grid, .programmer-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-controls label, .converter-grid label, .programmer-controls label { min-width: 0; }
+  .history-drawer { width: 100%; }
+}
+@media (max-width: 480px) {
+  .page-shell { width: calc(100% - 20px); }
+  .topbar { gap: 8px; }
+  .brand-name { font-size: clamp(18px, 5.5vw, 22px); }
+  .brand-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .topbar-actions { gap: 8px; }
+  .intro { padding-inline: 4px; }
+  .eyebrow { font-size: 8px; letter-spacing: 1px; }
+  h1 { font-size: clamp(27px, 8vw, 38px); letter-spacing: -1.3px; }
+  .calculator-heading { align-items: flex-start; }
+  .mode-pill { max-width: 100%; white-space: normal; }
+  .keypad { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(4px, 1.5vw, 7px); }
+  .key { min-width: 0; height: clamp(39px, 11vw, 46px); padding: 0 2px; font-size: clamp(13px, 4vw, 17px); }
+  .key.function { font-size: clamp(10px, 3.2vw, 13px); }
+  .memory-row { gap: 4px; }
+  .memory-key { min-width: 0; font-size: clamp(8px, 2.6vw, 10px); }
+  .display { min-width: 0; padding-inline: 10px; }
+  .result-line { min-width: 0; gap: 5px; }
+  .copy-button { padding: 6px 5px; font-size: 7px; }
+  .feature-controls, .converter-grid, .programmer-controls { grid-template-columns: minmax(0, 1fr); }
+  .base-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history-tools { flex-wrap: wrap; }
+  .history-tools input { flex-basis: 100%; }
+  .history-drawer { padding: 16px 12px; }
+  .wheel-caption { max-width: 100%; white-space: normal; text-align: center; }
+}
+@media (max-width: 340px) {
+  .page-shell { width: calc(100% - 14px); }
+  .brand { gap: 6px; }
+  .brand-name { gap: 3px; font-size: 17px; letter-spacing: .2px; }
+  .brand-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  .live-label { display: none; }
+  .calculator { padding: 12px 8px; }
+  .calculator-heading h2 { font-size: 15px; }
+  .key { height: 36px; font-size: 12px; }
+  .wheel-stage { height: 250px; }
+  .wheel-tool { --wheel-radius: 94px; width: 49px; height: 49px; }
+  .wheel-core { width: 74px; height: 74px; }
+  .wheel-core small { font-size: 5px; }
+  .feature-panel { padding: 14px 10px; }
+}
+@media (hover: none) {
+  .key:hover, .icon-button:hover, .feature-tab:hover { transform: none; }
+}
+@media (max-width: 600px) {
+  .glass-panel { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
