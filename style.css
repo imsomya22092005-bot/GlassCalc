@@ -761,7 +761,7 @@ body.dark-theme .memory-key.memory-active {
 
 /* Final responsive and motion pass */
 html { scroll-behavior: smooth; scroll-padding-top: 22px; }
-body { min-width: 280px; }
+body { min-width: 240px; }
 .page-shell { width: min(1680px, calc(100% - clamp(20px, 5vw, 80px))); }
 .workspace { min-width: 0; }
 .calculator, .function-wheel, .history-drawer, .feature-panel { min-width: 0; }
@@ -866,4 +866,18 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+}
+
+@media (max-width: 280px) {
+  .page-shell { width: calc(100% - 10px); }
+  .topbar { gap: 4px; }
+  .brand { gap: 4px; }
+  .brand-name { font-size: 15px; letter-spacing: 0; }
+  .brand-icon { width: 27px; height: 27px; flex-basis: 27px; }
+  .topbar-actions .icon-button { width: 32px; height: 32px; }
+  .calculator { padding-inline: 6px; }
+  .keypad { gap: 3px; }
+  .key { height: 34px; font-size: 11px; }
+  .memory-row { gap: 2px; }
+  .memory-key { font-size: 7px; }
 }
