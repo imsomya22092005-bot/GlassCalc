@@ -8,7 +8,7 @@ function revealHistory(){
  const drawer=document.getElementById("history-drawer");
  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
  wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
- drawer.scrollIntoView({behavior:"smooth",block:"start"});
+ showGlassToast("Smart History is open below — scroll down to explore ↓","info");
 }
 function hideHistory(){
  const drawer=document.getElementById("history-drawer");
@@ -19,6 +19,9 @@ document.querySelectorAll(".wheel-tool").forEach(tool=>tool.addEventListener("cl
  hideHistory();
  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tool.dataset.wheelPanel));
  wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
+ const panel=document.getElementById(tool.dataset.wheelPanel);
+ const heading=panel?.querySelector(".feature-heading h2")?.textContent?.trim()||"Your tool";
+ showGlassToast(heading+" is ready below — scroll down to explore ↓","info");
 }));
 document.getElementById("history-drawer-close").addEventListener("click",hideHistory);
 document.querySelectorAll(".feature-panel").forEach(panel=>{const heading=panel.querySelector(".feature-heading");if(heading){const close=document.createElement("button");close.className="panel-close";close.type="button";close.textContent="×";close.setAttribute("aria-label","Close tool");close.addEventListener("click",closeToolPanels);heading.append(close);}});
