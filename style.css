@@ -612,3 +612,46 @@ body.dark-theme .key.sign { color: #e4e0fa; }
   from { opacity: 0; transform: translateY(5px) scale(.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* Give the wheel's inline hint more breathing room and a clearer visual presence */
+.wheel-caption {
+  display: table;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  min-height: 0;
+  margin: 14px auto 0;
+  padding: 9px 17px;
+  border: 1px solid rgba(119, 113, 217, .2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .48);
+  box-shadow: 0 7px 20px rgba(91, 83, 155, .09), inset 0 1px 0 rgba(255,255,255,.72);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 1.15px;
+}
+.wheel-caption.wheel-caption-hint {
+  margin-top: 14px;
+  padding: 10px 18px;
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.45;
+  letter-spacing: .15px;
+  font-weight: 700;
+}
+.wheel-caption span { margin-left: 5px; }
+.dark-theme .wheel-caption {
+  background: rgba(37, 34, 68, .55);
+  border-color: rgba(194, 185, 255, .2);
+  box-shadow: 0 7px 20px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.08);
+}
+@media (max-width: 760px) {
+  .wheel-caption { margin-top: 12px; padding: 8px 13px; }
+  .wheel-caption.wheel-caption-hint {
+    margin-top: 12px;
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .wheel-caption.wheel-caption-hint { font-size: 11px; }
+}
