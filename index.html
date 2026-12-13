@@ -9,6 +9,17 @@
 <div class="glass-toast-stack" id="glass-toast-stack" aria-live="polite" aria-atomic="false"></div>
 <div class="glass-dialog-backdrop" id="glass-dialog-backdrop" aria-hidden="true"><section class="glass-dialog" role="dialog" aria-modal="true" aria-labelledby="glass-dialog-title"><span class="glass-dialog-icon">✿</span><p class="panel-kicker">A LITTLE EDIT</p><h2 id="glass-dialog-title">Rename calculation</h2><p class="glass-dialog-copy">Give this calculation a name you’ll remember.</p><input id="glass-dialog-input" type="text" maxlength="48" autocomplete="off"><div class="glass-dialog-actions"><button type="button" class="glass-dialog-cancel" id="glass-dialog-cancel">Cancel</button><button type="button" class="glass-dialog-save" id="glass-dialog-save">Save name</button></div></section></div>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+<aside class="tool-rail" id="tool-rail" aria-label="GlassCalc navigation">
+  <button class="rail-toggle" id="rail-toggle" type="button" aria-label="Expand tools" aria-expanded="false"><span class="rail-toggle-icon">☰</span><span class="rail-label">TOOLS</span></button>
+  <div class="rail-divider"></div>
+  <button class="rail-item active" type="button" data-rail-action="calculator"><span class="rail-icon">⌗</span><span class="rail-text">Calculator</span></button>
+  <button class="rail-item" type="button" data-rail-action="history"><span class="rail-icon">↶</span><span class="rail-text">History</span></button>
+  <button class="rail-item" type="button" data-rail-panel="solver-panel"><span class="rail-icon">∑</span><span class="rail-text">Step Solver</span></button>
+  <button class="rail-item" type="button" data-rail-panel="graph-panel"><span class="rail-icon">⌁</span><span class="rail-text">Graph Plotter</span></button>
+  <button class="rail-item" type="button" data-rail-panel="converter-panel"><span class="rail-icon">⇄</span><span class="rail-text">Converter</span></button>
+  <button class="rail-item" type="button" data-rail-panel="voice-panel"><span class="rail-icon">♫</span><span class="rail-text">Voice Assistant</span></button>
+  <button class="rail-item" type="button" data-rail-panel="programmer-panel"><span class="rail-icon">01</span><span class="rail-text">Programmer</span></button>
+</aside>
 <main class="page-shell">
 <header class="topbar"><a class="brand" href="#"><span class="brand-mark">g<span>.</span></span><span>glass<span class="brand-light">calc</span></span></a><div class="topbar-actions"><span class="live-label"><span class="live-dot"></span> READY TO CALCULATE</span><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button></div></header>
 <section class="intro"><p class="eyebrow">A LITTLE CLARITY IN EVERY CALCULATION</p><h1>Numbers, meet <span>simplicity.</span></h1><p class="intro-copy">A calmer space to work things out.</p></section>
@@ -24,9 +35,7 @@
 <button class="key number" data-action="insert" data-value="1">1</button><button class="key number" data-action="insert" data-value="2">2</button><button class="key number" data-action="insert" data-value="3">3</button><button class="key operator" data-action="insert" data-value="+">+</button><button class="key function" data-action="insert" data-value="abs(">abs</button>
 <button class="key number zero" data-action="insert" data-value="0">0</button><button class="key number" data-action="insert" data-value=".">.</button><button class="key sign" data-action="sign">+/−</button><button class="key equals" data-action="calculate" aria-label="Calculate result">=</button>
 </div><div class="calculator-footer"><span>⌨ Keyboard supported</span><span>Made for curious minds <b>✳</b></span></div></div>
-<aside class="history glass-panel"><div class="history-heading"><div><p class="panel-kicker">YOUR RECENT WORK</p><h2>History<span class="history-count" id="history-count">0</span></h2></div><button class="text-button" id="clear-history" type="button">Clear all</button></div><div class="history-tools"><input id="history-search" type="search" placeholder="Search calculations..." aria-label="Search history"><button id="export-history" class="text-button" type="button">Export CSV</button></div><div class="history-list" id="history-list"><div class="empty-history"><span class="empty-icon">↗</span><p>Your calculations will<br>show up here.</p><small>A little history goes a long way.</small></div></div><div class="history-note"><span class="note-icon">✦</span><p>Tip: Use your keyboard to calculate faster. Press <kbd>Enter</kbd> to see the result.</p></div></aside></section>
-
-<section class="function-wheel" aria-label="GlassCalc function wheel">
+<aside class="history glass-panel"><div class="history-heading"><div><p class="panel-kicker">YOUR RECENT WORK</p><h2>History<span class="history-count" id="history-count">0</span></h2></div><button class="text-button" id="clear-history" type="button">Clear all</button></div><div class="history-tools"><input id="history-search" type="search" placeholder="Search calculations..." aria-label="Search history"><button id="export-history" class="text-button" type="button">Export CSV</button></div><div class="history-list" id="history-list"><div class="empty-history"><span class="empty-icon">↗</span><p>Your calculations will<br>show up here.</p><small>A little history goes a long way.</small></div></div><div class="history-note"><span class="note-icon">✦</span><p>Tip: Use your keyboard to calculate faster. Press <kbd>Enter</kbd> to see the result.</p></div></aside><section class="function-wheel" aria-label="GlassCalc function wheel">
   <div class="wheel-heading"><p class="panel-kicker">GO BEYOND THE BASICS</p><h2>Explore your <span>toolkit</span></h2><p>Six clever tools. One place to explore.</p></div>
   <div class="wheel-stage">
     <div class="wheel-orbit wheel-orbit-outer" aria-hidden="true"></div>
@@ -41,7 +50,9 @@
     <button class="wheel-core" type="button" aria-expanded="false" aria-label="Explore calculator tools"><span class="core-symbol">GC</span><small>GLASSCALC</small><i>✦</i></button>
   </div>
   <p class="wheel-caption">PICK A TOOL TO OPEN ITS WORKSPACE <span>✧</span></p>
-</section>
+</section></section>
+
+
 <nav class="feature-nav" aria-label="Calculator tools">
 <button class="feature-tab active" data-panel="solver-panel" type="button">Step Solver</button>
 <button class="feature-tab" data-panel="graph-panel" type="button">Graph Plotter</button>
