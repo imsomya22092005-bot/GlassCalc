@@ -1,3 +1,33 @@
+
+// Theme-matched feedback: lightweight toast notifications and a custom rename dialog.
+function showGlassToast(message,type="info"){
+  const stack=document.getElementById("glass-toast-stack");
+  if(!stack)return;
+  const toast=document.createElement("div");toast.className="glass-toast "+type;
+  const icon=document.createElement("span");icon.className="glass-toast-icon";
+  icon.textContent=type==="success"?"♡":type==="error"?"!":"✦";
+  const text=document.createElement("span");text.className="glass-toast-message";text.textContent=message;
+  const close=document.createElement("button");close.type="button";close.className="glass-toast-close";close.textContent="×";close.setAttribute("aria-label","Dismiss notification");
+  close.addEventListener("click",()=>dismiss());
+  toast.append(icon,text,close);stack.append(toast);
+  let timer=setTimeout(dismiss,3400);
+  function dismiss(){if(!toast.isConnected)return;clearTimeout(timer);toast.classList.add("toast-leave");setTimeout(()=>toast.remove(),240);}
+}
+function askGlassText(currentValue=""){
+  return new Promise(resolve=>{
+    const backdrop=document.getElementById("glass-dialog-backdrop"),input=document.getElementById("glass-dialog-input");
+    const save=document.getElementById("glass-dialog-save"),cancel=document.getElementById("glass-dialog-cancel");
+    if(!backdrop||!input){resolve(null);return;}
+    input.value=currentValue;backdrop.classList.add("visible");backdrop.setAttribute("aria-hidden","false");
+    const finish=value=>{backdrop.classList.remove("visible");backdrop.setAttribute("aria-hidden","true");save.removeEventListener("click",onSave);cancel.removeEventListener("click",onCancel);backdrop.removeEventListener("click",onBackdrop);document.removeEventListener("keydown",onKey);resolve(value);};
+    const onSave=()=>finish(input.value.trim());const onCancel=()=>finish(null);
+    const onBackdrop=e=>{if(e.target===backdrop)onCancel();};
+    const onKey=e=>{if(e.key==="Escape")onCancel();if(e.key==="Enter")onSave();};
+    save.addEventListener("click",onSave);cancel.addEventListener("click",onCancel);backdrop.addEventListener("click",onBackdrop);document.addEventListener("keydown",onKey);
+    requestAnimationFrame(()=>{input.focus();input.select();});
+  });
+}
+
 const expressionDisplay=document.getElementById("expression");
 const resultDisplay=document.getElementById("result");
 const keypad=document.getElementById("keypad");
@@ -114,6 +144,7 @@ function calculate(){
   }catch(error){
     resultDisplay.textContent=error.message==="Cannot divide by zero"?"Cannot divide by zero":"Check expression";
     document.getElementById("display-status").textContent="● CHECK INPUT";
+    showGlassToast(error.message==="Cannot divide by zero"?"Oops! Division by zero isn’t allowed.":"That expression needs a little check.", "error");
   }
 }
 keypad.addEventListener("click",(event)=>{
@@ -125,7 +156,7 @@ keypad.addEventListener("click",(event)=>{
   if(action==="calculate")calculate();
   if(action==="sign"&&expression){expression=expression.startsWith("-")?expression.slice(1):"-"+expression;justCalculated=false;updateDisplay();}
 });
-document.getElementById("clear-history").addEventListener("click",()=>{history=[];try{localStorage.removeItem("glasscalc-history");}catch{}renderHistory();});
+document.getElementById("clear-history").addEventListener("click",()=>{if(!history.length){showGlassToast("Your history is already clear.","info");return;}history=[];try{localStorage.removeItem("glasscalc-history");}catch{}renderHistory();showGlassToast("History cleared. A fresh start!","success");});
 document.getElementById("theme-toggle").addEventListener("click",()=>{
   document.body.classList.toggle("dark-theme");
   const dark=document.body.classList.contains("dark-theme");
@@ -145,4 +176,4 @@ document.addEventListener("keydown",(event)=>{
 renderHistory();updateDisplay();
 document.getElementById("angle-toggle").addEventListener("click",()=>{isDegrees=!isDegrees;const mode=isDegrees?"DEG":"RAD";document.getElementById("angle-toggle").textContent=mode;document.getElementById("angle-toggle").setAttribute("aria-label","Angle mode: "+mode+". Click to switch.");updateDisplay();});
 document.querySelectorAll("[data-memory]").forEach(button=>{button.addEventListener("click",()=>{const action=button.dataset.memory;if(action==="clear")memory=0;if(action==="recall"){insertValue(String(memory));return;}if(action==="add"||action==="subtract"){try{const value=expression?evaluateExpression(expression):Number(resultDisplay.textContent)||0;memory+=action==="add"?value:-value;}catch{document.getElementById("display-status").textContent="● CHECK INPUT";return;}}button.classList.add("memory-active");setTimeout(()=>button.classList.remove("memory-active"),450);});});
-document.getElementById("copy-result").addEventListener("click",async()=>{let value=resultDisplay.textContent.trim();try{if(expression&&!justCalculated)value=formatNumber(evaluateExpression(expression));await navigator.clipboard.writeText(value);const button=document.getElementById("copy-result");button.textContent="COPIED";setTimeout(()=>button.textContent="COPY",1000);}catch{document.getElementById("display-status").textContent="● COPY UNAVAILABLE";}});
+document.getElementById("copy-result").addEventListener("click",async()=>{let value=resultDisplay.textContent.trim();try{if(expression&&!justCalculated)value=formatNumber(evaluateExpression(expression));await navigator.clipboard.writeText(value);const button=document.getElementById("copy-result");button.textContent="COPIED";setTimeout(()=>button.textContent="COPY",1000);showGlassToast("Answer copied to clipboard!","success");}catch{document.getElementById("display-status").textContent="● COPY UNAVAILABLE";showGlassToast("Couldn’t copy just now. Try again.","error");}});
