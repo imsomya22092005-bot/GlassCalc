@@ -22,6 +22,7 @@ A responsive, glassmorphism-style calculator built with vanilla HTML, CSS, and J
 - Unit Converter for length, weight, temperature, speed, area, and digital storage
 - Voice Calculation using the browser Speech Recognition API when supported and permitted
 - Programmer Mode with binary, octal, decimal, hexadecimal, and bitwise operations
+- Searchable calculation history with favourites, custom names, result reuse, and CSV export
 - Calculation history saved locally in the browser (up to 30 recent calculations)
 
 ### Experience
