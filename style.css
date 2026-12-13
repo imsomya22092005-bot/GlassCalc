@@ -693,3 +693,20 @@ body.dark-theme .key.sign { color: #e4e0fa; }
 @media (prefers-reduced-motion: reduce) {
   .wheel-tool-content { animation: none !important; }
 }
+
+
+/* Memory controls: maintain clear contrast in dark theme */
+body.dark-theme .memory-key:not(.memory-active) {
+  color: #eeeaff;
+  background: rgba(255,255,255,.11);
+  border-color: rgba(218,211,255,.24);
+}
+body.dark-theme .memory-key:not(.memory-active):hover {
+  color: #fff;
+  background: rgba(255,255,255,.19);
+}
+body.dark-theme .memory-key.memory-active {
+  color: #fff;
+  background: var(--accent-deep);
+  border-color: transparent;
+}
