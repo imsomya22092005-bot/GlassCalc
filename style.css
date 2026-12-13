@@ -242,3 +242,64 @@ h1{font-size:clamp(27px,3vw,39px)}
 @media (max-width: 420px) {
   .wheel-stage { height: 270px; }
 }
+
+
+/* Open, enlarged function wheel — no rectangular card container */
+@media (min-width: 1121px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.12fr) minmax(175px, .52fr) minmax(390px, 1.42fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .calculator { min-width: 0; }
+  .history { min-width: 0; padding-left: 11px; padding-right: 11px; }
+  .function-wheel {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+  }
+  .wheel-heading { margin-bottom: 8px; }
+  .wheel-stage { width: 100%; max-width: 500px; height: 470px; }
+  .wheel-orbit-outer { width: 420px; height: 420px; }
+  .wheel-orbit-inner { width: 270px; height: 270px; }
+  .wheel-tool {
+    width: 104px;
+    height: 104px;
+    transform: translate(-50%,-50%) rotate(var(--angle)) translateY(-200px) rotate(calc(-1 * var(--angle)));
+  }
+  .wheel-tool span { font-size: 32px; }
+  .wheel-tool small { font-size: 8px; }
+  .wheel-tool:hover {
+    transform: translate(-50%,-50%) rotate(var(--angle)) translateY(-200px) rotate(calc(-1 * var(--angle))) scale(1.08);
+  }
+  .wheel-core { width: 142px; height: 142px; }
+  .core-symbol { font-size: 38px; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  .function-wheel {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .wheel-stage { max-width: 470px; height: 390px; }
+  .wheel-orbit-outer { width: 330px; height: 330px; }
+  .wheel-tool {
+    width: 84px;
+    height: 84px;
+    transform: translate(-50%,-50%) rotate(var(--angle)) translateY(-155px) rotate(calc(-1 * var(--angle)));
+  }
+  .wheel-tool:hover {
+    transform: translate(-50%,-50%) rotate(var(--angle)) translateY(-155px) rotate(calc(-1 * var(--angle))) scale(1.06);
+  }
+}
