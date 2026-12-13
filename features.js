@@ -199,20 +199,28 @@ function showVoiceTool(panelId){
   document.querySelector(".wheel-core")?.setAttribute("aria-expanded","false");
   scrollToSection(document.getElementById(panelId));
 }
-function normaliseSpokenMath(text){
-  return text.toLowerCase()
+function normaliseSpokenMath(spoken){
+  let text=spoken.toLowerCase().replace(/[?!,]/g," ").replace(/\s+/g," ").trim();
+  text=text.replace(/^(please\s+)?(calculate|what is|what's|work out|compute)\s+/,"");
+  // Percent-of expressions are expanded before operator words are normalised.
+  text=text.replace(/(\d+(?:\.\d+)?)\s*percent\s+of\s*(\d+(?:\.\d+)?)/g,"(($1/100)*$2)");
+  text=text.replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/g,"(($1/100)*$2)");
+  text=text
+    .replace(/\bsquare root of\s*(\d+(?:\.\d+)?)/g,"sqrt($1)")
+    .replace(/\bsquare root of\s*/g,"sqrt(")
     .replace(/\bsquared\b|\bsquare\b/g,"^2")
     .replace(/\bcubed\b|\bcube\b/g,"^3")
-    .replace(/\bsquare root of\s*/g,"sqrt ")
-    .replace(/\bsquare root\b/g,"sqrt")
-    .replace(/\bmultiplied by\b|\btimes\b|\bmultiply\b/g," * ")
-    .replace(/\bdivided by\b|\bdivide(?:d)?\b/g," / ")
-    .replace(/\bplus\b|\badded to\b/g," + ")
-    .replace(/\bminus\b|\bsubtract(?:ed)?\b/g," - ")
-    .replace(/\bmodulo\b|\bmod\b/g," % ")
+    .replace(/\b(multiplied by|multiply by|multiply|times|into)\b/g," * ")
+    .replace(/\b(divided by|divide by|divide|over)\b/g," / ")
+    .replace(/\b(plus|add)\b/g," + ")
+    .replace(/\b(minus|subtract)\b/g," - ")
+    .replace(/\b(modulo|mod)\b/g," % ")
     .replace(/\bpoint\b/g,".")
     .replace(/\b(to the power of|power of)\b/g," ^ ")
     .replace(/\s+/g," ").trim();
+  // Convert a spoken "square root of ..." to parser function syntax.
+  text=text.replace(/\bsqrt\s+(\d+(?:\.\d+)?)/g,"sqrt($1)");
+  return text;
 }
 function handleVoiceCommand(spoken,output){
   const text=spoken.toLowerCase().replace(/[?!,]/g," ").replace(/\s+/g," ").trim();
@@ -233,7 +241,7 @@ function handleVoiceCommand(spoken,output){
         length:{kilometres:"km",kilometers:"km",kilometre:"km",kilometer:"km",metres:"m",meters:"m",metre:"m",meter:"m",centimetres:"cm",centimeters:"cm",miles:"mi",mile:"mi",feet:"ft",foot:"ft",inches:"in",inch:"in",millimetres:"mm",millimeters:"mm",yards:"yd",yard:"yd"},
         weight:{kilograms:"kg",kilogram:"kg",grams:"g",gram:"g",milligrams:"mg",pounds:"lb",pound:"lb",ounces:"oz",ounce:"oz"},
         speed:{"kilometres per hour":"km/h","kilometers per hour":"km/h","km per hour":"km/h","miles per hour":"mph",mph:"mph","metres per second":"m/s","meters per second":"m/s"},
-        area:{ "square metres":"m²","square meters":"m²","square kilometres":"km²","square kilometers":"km²","square feet":"ft²",acres:"acre",hectares:"hectare"},
+        area:{"square metres":"m²","square meters":"m²","square kilometres":"km²","square kilometers":"km²","square feet":"ft²",acres:"acre",hectares:"hectare"},
         data:{bytes:"B",kilobytes:"KB",megabytes:"MB",gigabytes:"GB",terabytes:"TB"}
       };
       const fromName=m[2].trim(),toName=m[3].trim();
@@ -260,40 +268,56 @@ function handleVoiceCommand(spoken,output){
   if(/\b(converter|unit converter)\b/.test(text)){showVoiceTool("converter-panel");output.textContent="Opening Unit Converter.";return;}
   if(/\b(step solver|solve step by step|show steps)\b/.test(text)){
     const math=normaliseSpokenMath(text.replace(/.*?(?:solve|calculate)\s*/,"").replace(/\s*(?:step by step|show steps).*$/,""));
-    if(math&&/[0-9]/.test(math)){expression=math.replace(/[^0-9.+\-*/%^()\s]/g,"");updateDisplay();showVoiceTool("solver-panel");document.getElementById("solve-steps").click();output.textContent="Opening Step Solver for "+expression+".";return;}
-    showVoiceTool("solver-panel");output.textContent="Opening Step Solver. Say “solve 25 times 16 step by step”.";return;
+    const safe=math.replace(/[^0-9.+\-*/%^()\s]/g,"").replace(/\s+/g," ").trim();
+    if(safe&&/[0-9]/.test(safe)){expression=safe;updateDisplay();showVoiceTool("solver-panel");document.getElementById("solve-steps").click();output.textContent="Opening Step Solver for "+expression+".";return;}
+    showVoiceTool("solver-panel");output.textContent="Opening Step Solver. Try “solve 25 times 16 step by step”.";return;
   }
   if(/\b(voice|microphone)\b/.test(text)&&/\b(open|show)\b/.test(text)){showVoiceTool("voice-panel");output.textContent="Voice controls are open.";return;}
-  const parsed=normaliseSpokenMath(text.replace(/^(please\s+)?(calculate|what is|what's|work out)\s+/,"")).replace(/[^0-9.+\-*/%^()\s]/g," ").replace(/\s+/g," ").trim();
+  const parsed=normaliseSpokenMath(text).replace(/[^0-9.+\-*/%^()\s]/g," ").replace(/\s+/g," ").trim();
   if(parsed&&/[0-9]/.test(parsed)){
     expression=parsed;justCalculated=false;updateDisplay();scrollToSection(document.querySelector(".calculator"));
     document.querySelector('[data-action="calculate"]')?.click();
     output.textContent="Heard: “"+spoken+"” → Calculating "+parsed+".";
     return;
   }
-  output.textContent="I heard: “"+spoken+"”. Try “show a graph of x squared”, “convert 5 kilometres to miles”, or “open programmer mode”.";
+  output.textContent="I heard: “"+spoken+"”. Try “25 times 16”, “square root of 144”, “25 percent of 200”, or “open programmer mode”.";
 }
 document.getElementById("voice-start").addEventListener("click",()=>{
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   const output=document.getElementById("voice-transcript");
-  if(!Recognition){output.textContent="Voice recognition is not supported in this browser. Try a recent Chrome or Edge browser.";return;}
-  const recognition=new Recognition();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
-  output.textContent="Listening…";
-  recognition.onresult=event=>handleVoiceCommand(event.results[0][0].transcript,output);
+  const button=document.getElementById("voice-start");
+  if(!Recognition){output.textContent="Voice recognition is not supported in this browser. Try the latest Chrome or Edge.";return;}
+  const recognition=new Recognition();
+  recognition.lang="en-IN";
+  recognition.interimResults=false;
+  recognition.maxAlternatives=3;
+  output.textContent="Listening… Speak your calculation in English.";
+  button.textContent="Listening…";
+  button.disabled=true;
+  recognition.onresult=event=>{
+    const alternatives=Array.from(event.results[0]||[]).map(item=>item.transcript.trim()).filter(Boolean);
+    const transcript=alternatives.find(value=>/\d/.test(value))||alternatives[0]||"";
+    if(transcript)handleVoiceCommand(transcript,output);
+    else output.textContent="I couldn't catch that. Please try speaking once more.";
+  };
   recognition.onerror=event=>{
-    output.textContent="Voice input error: "+event.error+". Check microphone permission.";
-    document.getElementById("voice-start").textContent="Start listening";
+    const messages={
+      "not-allowed":"Microphone access is blocked. Allow microphone permission in your browser settings.",
+      "audio-capture":"No microphone was detected. Check your phone's microphone.",
+      "no-speech":"I couldn't hear anything. Please try again in a quieter place.",
+      "network":"Speech recognition needs an internet connection. Please check your connection."
+    };
+    output.textContent=messages[event.error]||("Voice input error: "+event.error+". Please try again.");
   };
   recognition.onend=()=>{
-    const button=document.getElementById("voice-start");
-    if(button)button.textContent="Start listening";
+    button.textContent="Start listening";
+    button.disabled=false;
   };
-  try {
-    recognition.start();
-    document.getElementById("voice-start").textContent="Listening…";
-  } catch {
+  try{recognition.start();}
+  catch{
     output.textContent="Could not start the microphone. Please check browser permission and try again.";
-    document.getElementById("voice-start").textContent="Start listening";
+    button.textContent="Start listening";
+    button.disabled=false;
   }
 });
 
