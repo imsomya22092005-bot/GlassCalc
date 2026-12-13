@@ -14,6 +14,12 @@ A responsive calculator with a soft glassmorphism interface, scientific operatio
 - Memory functions: MC, MR, M+, and M−
 - Ans button to reuse the previous answer
 - One-click result copying
+- Step-by-step arithmetic solver with operator precedence
+- Interactive function plotter for expressions such as `x^2` and `sin(x)`
+- Unit converter for length, weight, temperature, speed, area, and digital storage
+- Voice calculation using the browser Speech Recognition API (where supported)
+- Programmer mode with binary, octal, decimal, hexadecimal, and bitwise operations
+- Searchable, favouritable, renamable calculation history with CSV export
 - Light and dark themes
 - Keyboard support
 - Responsive layout for mobile, tablet, and desktop
@@ -48,6 +54,7 @@ A responsive calculator with a soft glassmorphism interface, scientific operatio
 - index.html — app structure
 - style.css — visual design and responsive styles
 - script.js — calculator logic and interactions
+- features.js — learning tools, graphing, conversion, voice, and programmer mode
 
 ## Author
 
