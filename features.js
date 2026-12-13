@@ -3,13 +3,27 @@
 const wheel=document.querySelector(".function-wheel"),wheelCore=document.querySelector(".wheel-core");
 wheelCore.addEventListener("click",()=>{const open=wheel.classList.toggle("open");wheelCore.setAttribute("aria-expanded",String(open));wheelCore.setAttribute("aria-label",open?"Close function wheel":"Open function wheel");});
 function closeToolPanels(){document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");}
+function revealHistory(){
+ document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));
+ const drawer=document.getElementById("history-drawer");
+ drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
+ wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
+ drawer.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function hideHistory(){
+ const drawer=document.getElementById("history-drawer");
+ drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
+}
 document.querySelectorAll(".wheel-tool").forEach(tool=>tool.addEventListener("click",()=>{
+ if(tool.dataset.wheelPanel==="history-panel"){revealHistory();return;}
+ hideHistory();
  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tool.dataset.wheelPanel));
  wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
 }));
+document.getElementById("history-drawer-close").addEventListener("click",hideHistory);
 document.querySelectorAll(".feature-panel").forEach(panel=>{const heading=panel.querySelector(".feature-heading");if(heading){const close=document.createElement("button");close.className="panel-close";close.type="button";close.textContent="×";close.setAttribute("aria-label","Close tool");close.addEventListener("click",closeToolPanels);heading.append(close);}});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeToolPanels();});
-document.getElementById("open-history-focus").addEventListener("click",()=>{closeToolPanels();document.querySelector(".history").scrollIntoView({behavior:"smooth",block:"center"});});
+document.getElementById("open-history-focus").addEventListener("click",()=>{closeToolPanels();revealHistory();});
 document.querySelectorAll(".feature-tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tab.dataset.panel));}));
 
 // Step-by-step arithmetic explainer. Applies operator precedence for basic arithmetic.
