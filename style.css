@@ -149,7 +149,7 @@ button{font:inherit}.ambient{position:fixed;z-index:-1;border-radius:50%;filter:
 
 /* Single-screen GlassCalc studio with an expandable left tool rail */
 body{min-height:100vh}
-.page-shell{width:min(1420px,calc(100% - 112px));margin:0 28px 0 88px}
+.page-shell{width:min(1420px,calc(100% - 116px));margin:0 28px 0 88px}
 .topbar{height:62px}
 .intro{padding:17px 0 14px}
 .intro .eyebrow{margin-bottom:6px;font-size:8px}
