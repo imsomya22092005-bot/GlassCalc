@@ -1,7 +1,16 @@
 // GlassCalc feature modules: solver, graph, converter, voice and programmer tools.
 // Function wheel opens each tool in a focused overlay workspace.
 const wheel=document.querySelector(".function-wheel"),wheelCore=document.querySelector(".wheel-core");
-wheelCore.addEventListener("click",()=>{const open=wheel.classList.toggle("open");wheelCore.setAttribute("aria-expanded",String(open));wheelCore.setAttribute("aria-label",open?"Close function wheel":"Open function wheel");});
+const prefersReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function scrollToSection(element){
+  if(!element)return;
+  element.scrollIntoView({behavior:prefersReducedMotion?"auto":"smooth",block:"center"});
+}
+wheelCore?.addEventListener("click",()=>{
+  const open=wheel.classList.toggle("open");
+  wheelCore.setAttribute("aria-expanded",String(open));
+  wheelCore.setAttribute("aria-label",open?"Close function wheel":"Open function wheel");
+});
 const wheelCaption=document.querySelector(".wheel-caption");
 const defaultWheelCaption=wheelCaption?.innerHTML||"PICK A TOOL TO OPEN ITS WORKSPACE <span>✧</span>";
 let wheelHintTimer;
@@ -15,13 +24,19 @@ function showWheelHint(label){
   wheelCaption.classList.remove("wheel-caption-hint");
  },3200);
 }
-function closeToolPanels(){document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");}
+function closeToolPanels(){
+ document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));
+ wheel?.classList.remove("open");
+ wheelCore?.setAttribute("aria-expanded","false");
+ hideHistory();
+}
 function revealHistory(){
  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.remove("active"));
  const drawer=document.getElementById("history-drawer");
  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
- wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
+ wheel.classList.remove("open");wheelCore?.setAttribute("aria-expanded","false");
  showWheelHint("Smart History");
+ scrollToSection(drawer);
 }
 function hideHistory(){
  const drawer=document.getElementById("history-drawer");
@@ -31,8 +46,9 @@ document.querySelectorAll(".wheel-tool").forEach(tool=>tool.addEventListener("cl
  if(tool.dataset.wheelPanel==="history-panel"){revealHistory();return;}
  hideHistory();
  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tool.dataset.wheelPanel));
- wheel.classList.remove("open");wheelCore.setAttribute("aria-expanded","false");
+ wheel.classList.remove("open");wheelCore?.setAttribute("aria-expanded","false");
  const panel=document.getElementById(tool.dataset.wheelPanel);
+ scrollToSection(panel);
  const heading=panel?.querySelector(".feature-heading h2")?.textContent?.trim()||"Your tool";
  showWheelHint(heading);
 }));
@@ -40,7 +56,13 @@ document.getElementById("history-drawer-close").addEventListener("click",hideHis
 document.querySelectorAll(".feature-panel").forEach(panel=>{const heading=panel.querySelector(".feature-heading");if(heading){const close=document.createElement("button");close.className="panel-close";close.type="button";close.textContent="×";close.setAttribute("aria-label","Close tool");close.addEventListener("click",closeToolPanels);heading.append(close);}});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeToolPanels();});
 document.getElementById("open-history-focus").addEventListener("click",()=>{closeToolPanels();revealHistory();});
-document.querySelectorAll(".feature-tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tab.dataset.panel));}));
+document.querySelectorAll(".feature-tab").forEach(tab=>tab.addEventListener("click",()=>{
+ document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tab.dataset.panel));
+ document.querySelectorAll(".feature-tab").forEach(item=>item.classList.toggle("active",item===tab));
+ hideHistory();
+ const panel=document.getElementById(tab.dataset.panel);
+ scrollToSection(panel);
+}));
 
 // Step-by-step arithmetic explainer. Applies operator precedence for basic arithmetic.
 function buildSteps(source){
@@ -95,6 +117,11 @@ document.getElementById("solve-steps").addEventListener("click",()=>{
 // Interactive function plotter. The existing safe parser evaluates each sampled x value.
 const graphCanvas=document.getElementById("function-graph"),graphCtx=graphCanvas.getContext("2d");
 function drawFunction(){
+  if(!graphCtx){
+    const status=document.getElementById("graph-status");
+    if(status)status.textContent="Graph plotting is unavailable in this browser.";
+    return;
+  }
   const input=document.getElementById("graph-expression").value.trim();
   // Accept common classroom notation as well as calculator-style function calls.
   const raw=input
@@ -248,9 +275,21 @@ document.getElementById("voice-start").addEventListener("click",()=>{
   const recognition=new Recognition();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
   output.textContent="Listening…";
   recognition.onresult=event=>handleVoiceCommand(event.results[0][0].transcript,output);
-  recognition.onerror=event=>output.textContent="Voice input error: "+event.error+". Check microphone permission.";
-  recognition.onend=()=>document.getElementById("voice-start").textContent="Start listening";
-  recognition.start();document.getElementById("voice-start").textContent="Listening…";
+  recognition.onerror=event=>{
+    output.textContent="Voice input error: "+event.error+". Check microphone permission.";
+    document.getElementById("voice-start").textContent="Start listening";
+  };
+  recognition.onend=()=>{
+    const button=document.getElementById("voice-start");
+    if(button)button.textContent="Start listening";
+  };
+  try {
+    recognition.start();
+    document.getElementById("voice-start").textContent="Listening…";
+  } catch {
+    output.textContent="Could not start the microphone. Please check browser permission and try again.";
+    document.getElementById("voice-start").textContent="Start listening";
+  }
 });
 
 // Programmer mode: signed 32-bit bitwise operations and base representations.
