@@ -193,6 +193,7 @@ function showVoiceTool(panelId){
   document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===panelId));
   document.querySelector(".function-wheel")?.classList.remove("open");
   document.querySelector(".wheel-core")?.setAttribute("aria-expanded","false");
+  scrollToSection(document.getElementById(panelId));
 }
 function normaliseSpokenMath(text){
   return text.toLowerCase()
@@ -261,7 +262,7 @@ function handleVoiceCommand(spoken,output){
   if(/\b(voice|microphone)\b/.test(text)&&/\b(open|show)\b/.test(text)){showVoiceTool("voice-panel");output.textContent="Voice controls are open.";return;}
   const parsed=normaliseSpokenMath(text.replace(/^(please\s+)?(calculate|what is|what's|work out)\s+/,"")).replace(/[^0-9.+\-*/%^()\s]/g," ").replace(/\s+/g," ").trim();
   if(parsed&&/[0-9]/.test(parsed)){
-    expression=parsed;justCalculated=false;updateDisplay();document.querySelector(".calculator").scrollIntoView({behavior:"smooth",block:"center"});
+    expression=parsed;justCalculated=false;updateDisplay();scrollToSection(document.querySelector(".calculator"));
     document.querySelector('[data-action="calculate"]')?.click();
     output.textContent="Heard: “"+spoken+"” → Calculating "+parsed+".";
     return;
@@ -337,6 +338,6 @@ document.getElementById("export-history").addEventListener("click",()=>{
   const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
   const csv=["Name,Expression,Result,Favourite",...history.map(item=>[item.name||"",item.source,item.answer,item.favorite?"Yes":"No"].map(quote).join(","))].join("\n");
   const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob);
-  const link=document.createElement("a");link.href=url;link.download="glasscalc-history.csv";link.click();URL.revokeObjectURL(url);showGlassToast(history.length?"Your history CSV is ready!":"Exported an empty history file.","success");
+  const link=document.createElement("a");link.href=url;link.download="glasscalc-history.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showGlassToast(history.length?"Your history CSV is ready!":"Exported an empty history file.","success");
 });
 
