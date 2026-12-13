@@ -88,22 +88,32 @@ button{font:inherit}.ambient{position:fixed;z-index:-1;border-radius:50%;filter:
   .calculator-footer{font-size:7px}
 }
 
-/* Interactive function wheel launcher */
-.function-wheel{position:fixed;right:28px;bottom:26px;width:190px;height:190px;z-index:30;pointer-events:none}
-.wheel-orbit{position:absolute;inset:9px;border:1px dashed rgba(119,113,217,.38);border-radius:50%;opacity:0;transform:scale(.72);transition:.35s}
-.wheel-core,.wheel-tool{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:translate(-50%,-50%);border:1px solid var(--glass-border);cursor:pointer;pointer-events:auto;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.wheel-core{width:70px;height:70px;border-radius:50%;z-index:3;color:white;background:linear-gradient(145deg,#aaa0f4,#7068d2);box-shadow:0 12px 30px rgba(91,83,155,.28),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .3s,box-shadow .3s}
-.core-symbol{font:700 25px Outfit,sans-serif;line-height:1}.wheel-core small{font-size:7px;letter-spacing:1.4px;margin-top:4px}
-.wheel-tool{width:57px;height:57px;border-radius:50%;color:var(--accent-deep);background:var(--glass);box-shadow:0 8px 20px rgba(91,83,155,.13);opacity:0;transform:translate(-50%,-50%) scale(.35);transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .25s,background .2s}
-.wheel-tool span{font:600 19px Outfit,sans-serif}.wheel-tool small{font-size:7px;font-weight:700;letter-spacing:.45px;margin-top:2px}
-.function-wheel.open{pointer-events:auto}.function-wheel.open .wheel-orbit{opacity:1;transform:scale(1)}
-.function-wheel.open .wheel-core{transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 8px rgba(119,113,217,.1),0 12px 30px rgba(91,83,155,.28)}
-.function-wheel.open .wheel-tool{opacity:1;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-70px) rotate(calc(-1 * var(--angle)))}
-.wheel-tool:hover{background:var(--key-hover);box-shadow:0 0 0 5px rgba(119,113,217,.12),0 12px 24px rgba(91,83,155,.2)}
-.feature-nav{display:none!important}
-.feature-panel.active{display:block;position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,calc(100vw - 34px));max-height:min(82vh,760px);overflow:auto;margin:0;padding:28px;background:var(--glass);box-shadow:0 30px 100px rgba(35,30,75,.28);animation:panel-pop .25s ease both}
-.feature-panel.active:before{content:"";position:fixed;z-index:-1;inset:-100vh -100vw;background:rgba(30,27,57,.28);backdrop-filter:blur(5px)}
-.feature-panel .panel-close{border:1px solid var(--glass-border);border-radius:50%;width:34px;height:34px;background:var(--key);color:var(--muted-strong);font-size:19px;cursor:pointer;flex:0 0 auto}
-@keyframes panel-pop{from{opacity:0;translate:0 12px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
-@media(max-width:600px){.function-wheel{right:13px;bottom:13px;width:160px;height:160px}.wheel-core{width:62px;height:62px}.wheel-tool{width:51px;height:51px}.function-wheel.open .wheel-tool{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-61px) rotate(calc(-1 * var(--angle)))}.feature-panel.active{padding:20px 15px;max-height:86vh}}
-@media(prefers-reduced-motion:reduce){.wheel-core,.wheel-tool,.wheel-orbit{transition:none}}
+/* Showcase-style function wheel */
+.function-wheel{position:relative;width:min(100%,680px);margin:54px auto 76px;padding:0 14px;z-index:2;text-align:center;pointer-events:auto}
+.wheel-heading{margin-bottom:22px}
+.wheel-heading .panel-kicker{color:var(--accent);font-size:9px;letter-spacing:2.4px;font-weight:700}
+.wheel-heading h2{margin:0;font-size:clamp(27px,4vw,37px);letter-spacing:-1.2px;font-weight:600;color:var(--text)}
+.wheel-heading h2 span{color:var(--accent)}
+.wheel-heading>p:last-child{margin:7px 0 0;color:var(--muted);font-size:13px}
+.wheel-stage{position:relative;width:min(100%,510px);height:470px;margin:0 auto;isolation:isolate}
+.wheel-stage:before{content:"";position:absolute;inset:52px 35px;background:radial-gradient(circle,rgba(147,133,239,.17),rgba(147,133,239,.06) 48%,transparent 72%);filter:blur(12px);z-index:-1}
+.wheel-orbit{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.wheel-orbit-outer{width:390px;height:390px;border:1px dashed rgba(119,113,217,.42);box-shadow:0 0 45px rgba(119,113,217,.08),inset 0 0 35px rgba(119,113,217,.05);animation:orbit-drift 42s linear infinite}
+.wheel-orbit-inner{width:250px;height:250px;border:1px solid rgba(119,113,217,.17);background:radial-gradient(circle,rgba(255,255,255,.3),transparent 68%);box-shadow:0 0 0 12px rgba(255,255,255,.035),0 0 0 24px rgba(119,113,217,.035)}
+.wheel-core,.wheel-tool{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:translate(-50%,-50%);border:1px solid var(--glass-border);cursor:pointer;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .3s}
+.wheel-core{width:132px;height:132px;border-radius:50%;z-index:3;color:#fff;background:radial-gradient(circle at 32% 24%,#c7bfff 0,#9185e9 42%,#6659c5 100%);box-shadow:0 18px 48px rgba(91,83,155,.3),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -8px 20px rgba(52,43,129,.22)}
+.core-symbol{font:700 35px Outfit,sans-serif;line-height:1;letter-spacing:-2px}.wheel-core small{font-size:8px;font-weight:700;letter-spacing:2px;margin-top:7px}.wheel-core i{position:absolute;right:24px;top:24px;font-size:13px;font-style:normal;color:#fff8c9}
+.wheel-tool{width:94px;height:94px;border-radius:50%;color:var(--accent-deep);background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(235,231,255,.48));box-shadow:0 12px 30px rgba(91,83,155,.13),inset 0 1px 0 rgba(255,255,255,.9);opacity:1;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-185px) rotate(calc(-1 * var(--angle)));z-index:2}
+.wheel-tool span{font:600 29px Outfit,sans-serif;line-height:1.1}.wheel-tool small{font-size:8px;font-weight:800;letter-spacing:.55px;margin-top:5px;white-space:nowrap}
+.wheel-tool:hover{background:linear-gradient(145deg,#fff,#e6e0ff);box-shadow:0 0 0 8px rgba(119,113,217,.1),0 18px 36px rgba(91,83,155,.23);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-185px) rotate(calc(-1 * var(--angle))) scale(1.1)}
+.function-wheel.open .wheel-core{transform:translate(-50%,-50%) rotate(12deg) scale(1.06);box-shadow:0 0 0 12px rgba(119,113,217,.1),0 20px 52px rgba(91,83,155,.34),inset 0 2px 0 rgba(255,255,255,.7)}
+.function-wheel.open .wheel-tool{box-shadow:0 0 0 5px rgba(119,113,217,.08),0 15px 34px rgba(91,83,155,.19)}
+.orbit-spark{position:absolute;z-index:1;color:var(--accent);font-size:18px;animation:spark-float 4s ease-in-out infinite}
+.spark-one{top:64px;left:calc(50% + 154px)}.spark-two{bottom:65px;left:calc(50% - 176px);animation-delay:-2s}
+.wheel-caption{margin:-2px 0 0;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:2px}.wheel-caption span{color:var(--accent);font-size:13px;margin-left:7px}
+@keyframes orbit-drift{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spark-float{0%,100%{translate:0 0;opacity:.55}50%{translate:0 -9px;opacity:1}}
+@media(max-width:600px){.function-wheel{margin:35px auto 52px;padding:0 8px}.wheel-heading{margin-bottom:8px}.wheel-stage{height:360px}.wheel-orbit-outer{width:300px;height:300px}.wheel-orbit-inner{width:190px;height:190px}.wheel-tool{width:72px;height:72px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-142px) rotate(calc(-1 * var(--angle)))}.wheel-tool span{font-size:23px}.wheel-tool small{font-size:6px;letter-spacing:.3px}.wheel-tool:hover{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-142px) rotate(calc(-1 * var(--angle))) scale(1.06)}.wheel-core{width:106px;height:106px}.core-symbol{font-size:29px}.wheel-core small{font-size:7px}.spark-one{top:40px;left:calc(50% + 112px)}.spark-two{bottom:45px;left:calc(50% - 128px)}}
+@media(max-width:370px){.wheel-stage{height:330px}.wheel-orbit-outer{width:270px;height:270px}.wheel-tool{width:65px;height:65px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-128px) rotate(calc(-1 * var(--angle)))}.wheel-tool:hover{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-128px) rotate(calc(-1 * var(--angle))) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.wheel-core,.wheel-tool,.wheel-orbit,.orbit-spark{transition:none;animation:none}}
+}
