@@ -451,3 +451,30 @@ body.dark-theme .key.operator { color: #c9c3ff; }
 body.dark-theme .key.operator { background: rgba(160,151,255,.24); }
 body.dark-theme .key.utility { color: #ffb4d2; background: rgba(214,110,155,.23); }
 body.dark-theme .key.sign { color: #e4e0fa; }
+
+
+/* Keep the closing tagline clear of the calculator and toolkit */
+.page-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  clear: both;
+  margin: 34px 0 0;
+  padding: 22px 8px 28px;
+  line-height: 1.6;
+  text-align: center;
+}
+.page-footer span {
+  display: block;
+  width: 100%;
+}
+@media (min-width: 761px) {
+  .workspace { margin-bottom: 28px; }
+}
+@media (max-width: 760px) {
+  .page-footer {
+    margin-top: 24px;
+    padding: 18px 8px 24px;
+  }
+}
