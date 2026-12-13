@@ -353,3 +353,37 @@ h1{font-size:clamp(27px,3vw,39px)}
   .workspace { grid-template-columns: 1fr; }
   .history-drawer { margin: 18px auto; padding: 18px 15px; }
 }
+
+
+/* The six toolkit buttons orbit the centre together, while their labels stay upright */
+.wheel-tool {
+  --wheel-radius: 185px;
+  animation: toolkit-orbit 36s linear infinite;
+  will-change: transform;
+}
+@keyframes toolkit-orbit {
+  from {
+    transform: translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius))) rotate(calc(-1 * var(--angle)));
+  }
+  to {
+    transform: translate(-50%,-50%) rotate(calc(var(--angle) + 360deg)) translateY(calc(-1 * var(--wheel-radius))) rotate(calc(-1 * var(--angle) - 360deg));
+  }
+}
+.wheel-tool:hover {
+  animation-play-state: paused;
+}
+@media (min-width: 1121px) {
+  .wheel-tool { --wheel-radius: 200px; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  .wheel-tool { --wheel-radius: 155px; }
+}
+@media (max-width: 600px) {
+  .wheel-tool { --wheel-radius: 142px; }
+}
+@media (max-width: 420px) {
+  .wheel-tool { --wheel-radius: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-tool { animation: none; }
+}
