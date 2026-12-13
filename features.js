@@ -42,7 +42,13 @@ function hideHistory(){
  const drawer=document.getElementById("history-drawer");
  drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
 }
+const wheelOrbit=document.querySelector(".wheel-tools-orbit");
+document.querySelectorAll(".wheel-tool").forEach(tool=>{
+ tool.addEventListener("pointerdown",()=>wheelOrbit?.classList.add("is-interacting"),{passive:true});
+ tool.addEventListener("pointercancel",()=>wheelOrbit?.classList.remove("is-interacting"));
+});
 document.querySelectorAll(".wheel-tool").forEach(tool=>tool.addEventListener("click",()=>{
+ wheelOrbit?.classList.remove("is-interacting");
  if(tool.dataset.wheelPanel==="history-panel"){revealHistory();return;}
  hideHistory();
  document.querySelectorAll(".feature-panel").forEach(panel=>panel.classList.toggle("active",panel.id===tool.dataset.wheelPanel));
