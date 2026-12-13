@@ -478,3 +478,64 @@ body.dark-theme .key.sign { color: #e4e0fa; }
     padding: 18px 8px 24px;
   }
 }
+
+
+/* One shared orbit keeps every toolkit button evenly spaced.
+   Hovering or focusing any button pauses the complete orbit as one unit. */
+.wheel-stage { position: relative; }
+.wheel-tools-orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  animation: glasscalc-shared-orbit 36s linear infinite;
+  will-change: transform;
+}
+.wheel-tools-orbit:has(.wheel-tool:hover),
+.wheel-tools-orbit:has(.wheel-tool:focus-visible) {
+  animation-play-state: paused;
+}
+.wheel-tool {
+  top: 50%;
+  left: 50%;
+  animation: none !important;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius, 200px)));
+  transition: box-shadow .25s ease, background .25s ease;
+}
+.wheel-tool span,
+.wheel-tool small {
+  display: block;
+  animation: glasscalc-counter-orbit 36s linear infinite;
+  animation-play-state: running;
+}
+.wheel-tools-orbit:has(.wheel-tool:hover) .wheel-tool span,
+.wheel-tools-orbit:has(.wheel-tool:hover) .wheel-tool small,
+.wheel-tools-orbit:has(.wheel-tool:focus-visible) .wheel-tool span,
+.wheel-tools-orbit:has(.wheel-tool:focus-visible) .wheel-tool small {
+  animation-play-state: paused;
+}
+@keyframes glasscalc-shared-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes glasscalc-counter-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@media (min-width: 1121px) {
+  .wheel-tool { --wheel-radius: 200px; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  .wheel-tool { --wheel-radius: 155px; }
+}
+@media (max-width: 760px) {
+  .wheel-tool { --wheel-radius: 142px; }
+}
+@media (max-width: 420px) {
+  .wheel-tool { --wheel-radius: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-tools-orbit,
+  .wheel-tool span,
+  .wheel-tool small { animation: none !important; }
+}
