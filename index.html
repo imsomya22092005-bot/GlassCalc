@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#e9e8ff"><meta name="description" content="A modern glassmorphism calculator with scientific functions and history.">
 <title>GlassCalc — Numbers, meet simplicity</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="script.js" defer></script><script src="features.js" defer></script>
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
@@ -22,6 +22,39 @@
 <button class="key number" data-action="insert" data-value="1">1</button><button class="key number" data-action="insert" data-value="2">2</button><button class="key number" data-action="insert" data-value="3">3</button><button class="key operator" data-action="insert" data-value="+">+</button><button class="key function" data-action="insert" data-value="abs(">abs</button>
 <button class="key number zero" data-action="insert" data-value="0">0</button><button class="key number" data-action="insert" data-value=".">.</button><button class="key sign" data-action="sign">+/−</button><button class="key equals" data-action="calculate" aria-label="Calculate result">=</button>
 </div><div class="calculator-footer"><span>⌨ Keyboard supported</span><span>Made for curious minds <b>✳</b></span></div></div>
-<aside class="history glass-panel"><div class="history-heading"><div><p class="panel-kicker">YOUR RECENT WORK</p><h2>History<span class="history-count" id="history-count">0</span></h2></div><button class="text-button" id="clear-history" type="button">Clear all</button></div><div class="history-list" id="history-list"><div class="empty-history"><span class="empty-icon">↗</span><p>Your calculations will<br>show up here.</p><small>A little history goes a long way.</small></div></div><div class="history-note"><span class="note-icon">✦</span><p>Tip: Use your keyboard to calculate faster. Press <kbd>Enter</kbd> to see the result.</p></div></aside></section>
+<aside class="history glass-panel"><div class="history-heading"><div><p class="panel-kicker">YOUR RECENT WORK</p><h2>History<span class="history-count" id="history-count">0</span></h2></div><button class="text-button" id="clear-history" type="button">Clear all</button></div><div class="history-tools"><input id="history-search" type="search" placeholder="Search calculations..." aria-label="Search history"><button id="export-history" class="text-button" type="button">Export CSV</button></div><div class="history-list" id="history-list"><div class="empty-history"><span class="empty-icon">↗</span><p>Your calculations will<br>show up here.</p><small>A little history goes a long way.</small></div></div><div class="history-note"><span class="note-icon">✦</span><p>Tip: Use your keyboard to calculate faster. Press <kbd>Enter</kbd> to see the result.</p></div></aside></section>
+
+<nav class="feature-nav" aria-label="Calculator tools">
+<button class="feature-tab active" data-panel="solver-panel" type="button">Step Solver</button>
+<button class="feature-tab" data-panel="graph-panel" type="button">Graph Plotter</button>
+<button class="feature-tab" data-panel="converter-panel" type="button">Unit Converter</button>
+<button class="feature-tab" data-panel="voice-panel" type="button">Voice</button>
+<button class="feature-tab" data-panel="programmer-panel" type="button">Programmer</button>
+</nav>
+<section class="feature-panel glass-panel active" id="solver-panel">
+<div class="feature-heading"><div><p class="panel-kicker">LEARN THE PROCESS</p><h2>Step-by-step solver</h2></div><button class="feature-action" id="solve-steps" type="button">Show steps</button></div>
+<p class="feature-hint">Enter an arithmetic expression in the calculator above, then reveal how it is solved.</p>
+<div class="steps-output" id="steps-output"><span class="muted-placeholder">Your working will appear here, one step at a time.</span></div>
+</section>
+<section class="feature-panel glass-panel" id="graph-panel">
+<div class="feature-heading"><div><p class="panel-kicker">SEE THE MATHEMATICS</p><h2>Function graph</h2></div></div>
+<div class="feature-controls"><label>y = <input id="graph-expression" value="x^2" aria-label="Graph function expression"></label><label>Range <select id="graph-range"><option value="5">−5 to 5</option><option value="10" selected>−10 to 10</option><option value="20">−20 to 20</option></select></label><button class="feature-action" id="draw-graph" type="button">Plot graph</button></div>
+<canvas id="function-graph" width="900" height="380" aria-label="Function graph"></canvas><p class="feature-hint" id="graph-status">Try x^2, sin(x), cos(x), or 2*x+1. Trigonometry follows DEG/RAD mode.</p>
+</section>
+<section class="feature-panel glass-panel" id="converter-panel">
+<div class="feature-heading"><div><p class="panel-kicker">EVERYDAY MATH, MADE EASY</p><h2>Smart unit converter</h2></div></div>
+<div class="converter-grid"><label>Category<select id="unit-category"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option><option value="speed">Speed</option><option value="area">Area</option><option value="data">Data</option></select></label><label>Value<input id="unit-value" type="number" value="5" step="any"></label><label>From<select id="unit-from"></select></label><label>To<select id="unit-to"></select></label></div>
+<div class="converter-result"><span id="converter-formula">5 km =</span><strong id="converter-output">5000 m</strong></div>
+</section>
+<section class="feature-panel glass-panel" id="voice-panel">
+<div class="feature-heading"><div><p class="panel-kicker">SPEAK YOUR MATH</p><h2>Voice calculation</h2></div><button class="feature-action" id="voice-start" type="button">Start listening</button></div>
+<p class="feature-hint">Say something like “125 multiplied by 8” or “45 divided by 5”. Voice recognition depends on browser support and microphone permission.</p><div class="voice-transcript" id="voice-transcript">Your spoken calculation will appear here.</div>
+</section>
+<section class="feature-panel glass-panel" id="programmer-panel">
+<div class="feature-heading"><div><p class="panel-kicker">BUILT FOR DEVELOPERS</p><h2>Programmer mode</h2></div></div>
+<div class="programmer-controls"><label>Decimal value<input id="programmer-value" type="number" value="42" step="1"></label><label>Bitwise operation<select id="bitwise-operation"><option value="none">No operation</option><option value="and">AND (&)</option><option value="or">OR (|)</option><option value="xor">XOR (^)</option><option value="not">NOT (~)</option><option value="left">Left shift (<<)</option><option value="right">Right shift (>>)</option></select></label><label id="bitwise-second-wrap">Second value<input id="bitwise-second" type="number" value="7" step="1"></label></div>
+<div class="base-grid"><div><small>BINARY</small><strong id="base-binary">101010</strong></div><div><small>OCTAL</small><strong id="base-octal">52</strong></div><div><small>DECIMAL</small><strong id="base-decimal">42</strong></div><div><small>HEXADECIMAL</small><strong id="base-hex">2A</strong></div></div><p class="feature-hint" id="bitwise-result">Bitwise result will appear here.</p>
+</section>
+
 <footer class="page-footer"><span>TAKE YOUR TIME. GET IT RIGHT.</span></footer>
 </main></body></html>
